@@ -108,8 +108,10 @@ Eventi in `src/content/eventi/`: `title`, `excerpt`, `date` (con ora e fuso, es.
 `locationLabel`, `collab`, `tags`, `reserveUrl` (modulo d'iscrizione, es. Google
 Moduli: il pulsante diventa "Iscriviti gratis"), `reserveWaText` (testo WhatsApp di
 "Riserva il tuo posto", se non c'è `reserveUrl`), `externalUrl` / `internalUrl`.
-Un evento `upcoming` con la data passata diventa "già svolto" da solo; le pagine
-con le date si rigenerano ogni 12 ore. Finché un evento è in programma compare
+Un evento `upcoming` con la data passata diventa "già svolto" da solo e resta
+visibile in `/eventi`, nell'archivio "Eventi passati" (dal più recente); le pagine
+con le date si rigenerano ogni 12 ore. Per un evento già svolto non serve
+cancellare il file: conviene riscrivere il testo al passato. Finché un evento è in programma compare
 anche nel primo schermo della home, nella striscia sopra l'header delle altre
 pagine e in fondo agli articoli.
 

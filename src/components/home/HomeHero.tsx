@@ -10,7 +10,8 @@ import { CONSULENZA_HREF, TEAM_HREF } from '@/lib/site';
 const FACTS = ['45 minuti al telefono', 'Piano scritto e firmato', 'Senza impegno'];
 
 /**
- * Hero: marrone pieno con una luce calda dietro le foto. A destra la foto
+ * Hero: marrone pieno con una luce calda dietro le foto e una trama di
+ * zampine in filigrana che si spegne verso il testo. A destra la foto
  * di Andrea in una cornice di vetro chiaro e, davanti, la ciotola. Le due
  * strade del sito (consulenza, Team) subito in vista. Se c'è un evento in
  * programma, il suo biglietto apre il primo schermo.
@@ -18,13 +19,17 @@ const FACTS = ['45 minuti al telefono', 'Piano scritto e firmato', 'Senza impegn
 export default function HomeHero({ event }: { event?: EventEntry & { date: Date } }) {
   return (
     <section
-      className="on-dark relative overflow-hidden"
+      className="on-dark relative isolate overflow-hidden"
       aria-labelledby="hero-title"
       style={{
         background:
           'radial-gradient(48% 62% at 76% 42%, rgb(244 169 138 / 0.3), rgb(244 169 138 / 0) 72%), radial-gradient(38% 52% at 6% 100%, rgb(201 169 106 / 0.2), rgb(201 169 106 / 0) 70%), radial-gradient(30% 40% at 100% 0%, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 70%), var(--color-bark)',
       }}
     >
+      {/* La trama di zampine: dietro a tutto, sfumata, con una deriva lenta allo scroll. */}
+      <div aria-hidden className="pattern">
+        <div className="pattern-tile" data-speed="0.1" />
+      </div>
       <div className="wrap grid items-center gap-12 pb-20 pt-8 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-16">
         <div className="relative z-10 flex flex-col items-start gap-6">
           {event && <HeroEvent event={event} />}

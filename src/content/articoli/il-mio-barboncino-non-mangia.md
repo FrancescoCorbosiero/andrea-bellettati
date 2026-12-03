@@ -1,7 +1,7 @@
 ---
 title: "Il mio barboncino non mangia: cause e cosa c'è dietro"
 date: 2026-11-19
-excerpt: "Il tuo barboncino non mangia? Non è un capriccio, è un segnale. Scopri le cause da considerare e iscriviti alla serata gratuita di TeamNutrizione."
+excerpt: "Il tuo barboncino non mangia? Non è un capriccio, è un segnale. Scopri le cause da considerare e cosa c'è dietro."
 category: "Alimentazione"
 status: "published"
 featured: true
