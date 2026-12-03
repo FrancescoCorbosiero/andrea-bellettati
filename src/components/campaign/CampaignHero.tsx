@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import Image, { type StaticImageData } from 'next/image';
+import HeroPattern from '@/components/ui/HeroPattern';
 
 type Line = { text: string; face?: boolean; accent?: boolean };
 type Chip = { icon: ReactNode; label: string; className: string; tone?: 'peach' | 'mist' };
@@ -40,6 +41,7 @@ export default function CampaignHero({
   const accentAt = lines.findIndex((l) => l.accent) * step + 0.55;
   return (
     <section className="lp-hero pb-16 pt-2 lg:pb-24 lg:pt-8" aria-labelledby={id}>
+      <HeroPattern tone="light" />
       <div className="wrap grid items-start gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
         <div className="flex flex-col items-start gap-5 lg:col-start-1 lg:row-start-1">
           <span className="eyebrow intro">{eyebrow}</span>

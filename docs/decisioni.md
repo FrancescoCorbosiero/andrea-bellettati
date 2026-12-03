@@ -209,15 +209,22 @@ rifiuta l'intestazione nella regola RSC, ripiega da solo.
 Il limite di invii dei questionari legge l'IP da `CF-Connecting-IP`. Dettagli e
 perché in [`cloudflare.md`](cloudflare.md).
 
-## La trama in hero: solo CSS, sfumata
+## La trama nelle hero: solo CSS, sfumata, e visibile
 
-La hero della home ha dietro una trama di zampine e crocchette
-(`--pattern-paws`, `.pattern` in `globals.css`). È una tessera SVG nel CSS (come
-`--paw` e `--tick`): nessun file in più da scaricare e nessun JavaScript nuovo.
-Resta in filigrana (zampine dritte, niente rotazioni) e una maschera la spegne
-verso il testo: si accende attorno alla foto, dove il vetro ha qualcosa dietro.
-Con la foto sull'altro lato della pagina, o in un'altra sezione scura, basta
-cambiare la maschera (`--pattern-mask`).
+Dietro a ogni hero c'è una trama di zampine e crocchette (`--pattern-paws`,
+`.pattern` in `globals.css`, si mette con `<HeroPattern />`). È una tessera SVG
+nel CSS (come `--paw` e `--tick`): nessun file in più da scaricare e nessun
+JavaScript nuovo. Zampine dritte (niente rotazioni) e una maschera che la
+spegne verso il testo.
+
+- **Due toni**: `dark` (zampine crema, anelli pesca) sui fondi scuri, `light`
+  (zampine salvia, anelli pesca scuro) sui chiari.
+- **Due sfumature**: `side`, un alone dal bordo destro fino ai bordi alto e
+  basso, per le hero con la foto a destra o il vuoto a destra; `halo`, a metà
+  altezza e spento prima dei bordi, per le testate chiare senza sfondo (servizi,
+  eventi, blog), dove un taglio netto delle zampine si vedrebbe.
+- **Il genitore** deve essere `relative isolate`: la trama sta sotto ai
+  contenuti ma sopra al suo sfondo.
 
 L'effetto è fatto di tre parti, tutte leggere. L'entrata è una dissolvenza in
 sola opacità. La deriva allo scroll è il `data-speed` che il motore già conosce
@@ -225,17 +232,33 @@ sola opacità. La deriva allo scroll è il `data-speed` che il motore già conos
 La maschera sta sul contenitore fermo, non sullo strato che si muove. Con
 "riduci movimento" lo strato resta fermo e visibile.
 
-Misurata come il resto (build di produzione, telefono medio simulato 412×823,
-CPU 4× più lenta, Chromium senza GPU, 3 prove con e 3 senza trama):
+**Visibile, non solo presente.** La prima versione c'era ma non si vedeva: la
+zampina più chiara si staccava dallo sfondo di 23 livelli su 255 (nel 99% della
+zona destra, 11). Ora si misura anche questo, confrontando la hero con e senza
+trama pixel per pixel (home, desktop 1440×900, build di produzione):
+
+| Zona della hero | Prima | Ora |
+|---|---|---|
+| Destra (70–100%): massimo | 23 | 58 |
+| Destra: 99° percentile | 11 | 41 |
+| Sinistra, dietro al testo (0–45%): 99° percentile | 0 | 1 |
+
+La regola pratica: nella zona piena la zampina deve staccarsi di 40–60 livelli,
+e dietro al testo il 99° percentile deve restare a 1–2.
+
+**Prestazioni**, come il resto (build di produzione, telefono medio simulato
+412×823, CPU 4× più lenta, Chromium senza GPU, 8 prove alternate con e senza
+trama, home):
 
 | | Con la trama | Senza |
 |---|---|---|
-| TBT in caricamento (intervallo delle prove) | 187–394 ms | 171–516 ms |
+| TBT in caricamento: mediana (intervallo) | 221 ms (176–294) | 227 ms (157–282) |
 | Scroll di 2,5 s: frame mediano | 16,7 ms | 16,7 ms |
-| Frame oltre i 33 ms, su circa 146 | 0–2 | 0 |
+| Frame oltre i 33 ms, su circa 149 | 0 | 0 |
 
-Il TBT è dentro il rumore da una prova all'altra: non c'è JavaScript nuovo, e
-la differenza non si distingue. Nello scroll i frame lenti sono pochissimi.
-Chromium headless compone su CPU, quindi per la maschera è un caso pessimistico
-rispetto a un telefono con la GPU; ma non è una prova su un telefono vero. Se lì
-si vedessero scatti, il primo passo è togliere il `data-speed` dallo strato.
+La differenza non si distingue dal rumore: non c'è JavaScript nuovo, e con tre
+sole prove la mediana oscillava da una parte e dall'altra (241 contro 358, poi
+234 contro 141). Chromium headless compone su CPU, quindi per la maschera è un
+caso pessimistico rispetto a un telefono con la GPU; ma non è una prova su un
+telefono vero. Se lì si vedessero scatti, il primo passo è togliere il
+`data-speed` dallo strato.

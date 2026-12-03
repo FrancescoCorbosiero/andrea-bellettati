@@ -5,6 +5,7 @@ import andrea from '@/assets/home-hero.jpg';
 import van from '@/assets/home-approccio.jpg';
 import { ArrowIcon } from '@/components/icons';
 import CtaBand from '@/components/ui/CtaBand';
+import HeroPattern from '@/components/ui/HeroPattern';
 import SectionHead from '@/components/ui/SectionHead';
 import { pageMetadata } from '@/lib/seo';
 import { CONSULENZA_HREF, TEAM_HREF } from '@/lib/site';
@@ -93,7 +94,8 @@ const STEPS = [
 export default function ServiziPage() {
   return (
     <>
-      <section className="pb-12 pt-10 lg:pt-16" aria-labelledby="s-title">
+      <section className="relative isolate pb-12 pt-10 lg:pt-16" aria-labelledby="s-title">
+        <HeroPattern tone="light" fade="halo" />
         <div className="wrap">
           <SectionHead
             as="h1"

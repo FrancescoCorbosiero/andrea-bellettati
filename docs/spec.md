@@ -38,7 +38,7 @@ I due flussi sono sempre a un tocco: header (desktop), barra in basso
 
 | Percorso | Contenuto |
 |---|---|
-| `/` | Hero marrone ("Il cibo è il primo passo.", foto di Andrea in cornice di vetro, ciotola, trama di zampine e crocchette in filigrana) · le due porte ("Dimmi perché sei qui") + indice dei percorsi · Chi sono (numeri: anno nel Team, contenuti, follower) · la frase dell'approccio che si accende · come funziona (4 passi sul binario) · le vostre storie (Zoe prima/dopo, pastore australiano 6 mesi, Brownie e la giardia) · Instagram · prossimo incontro · blog (3 articoli + totale) · FAQ · CTA pesca |
+| `/` | Hero marrone ("Il cibo è il primo passo.", foto di Andrea in cornice di vetro, ciotola, trama di zampine e crocchette) · le due porte ("Dimmi perché sei qui") + indice dei percorsi · Chi sono (numeri: anno nel Team, contenuti, follower) · la frase dell'approccio che si accende · come funziona (4 passi sul binario) · le vostre storie (Zoe prima/dopo, pastore australiano 6 mesi, Brownie e la giardia) · Instagram · prossimo incontro · blog (3 articoli + totale) · FAQ · CTA pesca |
 | `/consulenza-gratuita` | Hero con il questionario in pagina · cosa guardiamo nella call · i tre passi nel telefono · dopo il primo incontro (monitoraggio: adattamento, appetito, feci, digestione, abitudini) · tutti i modi per scrivermi |
 | `/lavora-con-noi` | Copertina TeamNutrizione · hero · "Stiamo creando ~~una rete di venditori~~ un Team" · il metodo (01–03) · a chi è rivolto (parete dei profili che sceglie l'ambito) · flessibilità e formazione · trasparenza sul modello · il flusso "Entra nel Team" (`#unisciti`) |
 | `/consulenza` (campagne, `noindex`) | Senza menu né piè di pagina: hero animato (titolo che sale, foto di Andrea da coccolare, pillole sui bordi) con il questionario subito · le tre promesse e chi sono · cosa succede dopo · Zoe, prima e dopo · domande · chiusura con il questionario o WhatsApp · bottone fisso sul telefono |
@@ -61,6 +61,11 @@ I due flussi sono sempre a un tocco: header (desktop), barra in basso
   ha un filo di luce, un riflesso in alto, un'ombra morbida tinta del suo colore;
   trasparenza vera solo dove dietro c'è qualcosa (cornici in hero, header, fogli).
   Bottoni: lastre lucide che si sollevano al passaggio con un lampo di luce.
+- **Trama**: zampine e crocchette in filigrana dietro a tutte le hero (home,
+  approccio, chi sono, lavora con noi, consulenza gratuita, le due pagine delle
+  campagne, le testate di servizi, eventi e blog). Sempre con `<HeroPattern />`
+  (`components/ui`): crema sui fondi scuri, salvia sui chiari, sfumata verso il
+  testo. Zampine dritte: vale anche qui "niente rotazioni".
 - **Niente rotazioni, sticker scontornati, nastri** (richiesta del cliente).
 
 ## Movimento
