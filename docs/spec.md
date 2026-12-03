@@ -38,7 +38,7 @@ I due flussi sono sempre a un tocco: header (desktop), barra in basso
 
 | Percorso | Contenuto |
 |---|---|
-| `/` | Hero marrone ("Il cibo è il primo passo.", foto di Andrea in cornice di vetro, ciotola) · le due porte ("Dimmi perché sei qui") + indice dei percorsi · Chi sono (numeri: anno nel Team, contenuti, follower) · la frase dell'approccio che si accende · come funziona (4 passi sul binario) · le vostre storie (Zoe prima/dopo, pastore australiano 6 mesi, Brownie e la giardia) · Instagram · prossimo incontro · blog (3 articoli + totale) · FAQ · CTA pesca |
+| `/` | Hero marrone ("Il cibo è il primo passo.", foto di Andrea in cornice di vetro, ciotola, trama di zampine e crocchette in filigrana) · le due porte ("Dimmi perché sei qui") + indice dei percorsi · Chi sono (numeri: anno nel Team, contenuti, follower) · la frase dell'approccio che si accende · come funziona (4 passi sul binario) · le vostre storie (Zoe prima/dopo, pastore australiano 6 mesi, Brownie e la giardia) · Instagram · prossimo incontro · blog (3 articoli + totale) · FAQ · CTA pesca |
 | `/consulenza-gratuita` | Hero con il questionario in pagina · cosa guardiamo nella call · i tre passi nel telefono · dopo il primo incontro (monitoraggio: adattamento, appetito, feci, digestione, abitudini) · tutti i modi per scrivermi |
 | `/lavora-con-noi` | Copertina TeamNutrizione · hero · "Stiamo creando ~~una rete di venditori~~ un Team" · il metodo (01–03) · a chi è rivolto (parete dei profili che sceglie l'ambito) · flessibilità e formazione · trasparenza sul modello · il flusso "Entra nel Team" (`#unisciti`) |
 | `/consulenza` (campagne, `noindex`) | Senza menu né piè di pagina: hero animato (titolo che sale, foto di Andrea da coccolare, pillole sui bordi) con il questionario subito · le tre promesse e chi sono · cosa succede dopo · Zoe, prima e dopo · domande · chiusura con il questionario o WhatsApp · bottone fisso sul telefono |
@@ -48,7 +48,7 @@ I due flussi sono sempre a un tocco: header (desktop), barra in basso
 | `/chi-sono` | Hero da biglietto da visita (ritratto, numeri, "Nel Team dal 2021", firma) · vivo con una bassotta (tre polaroid, citazione) · il percorso (4 tappe) · CTA con la scheda Instagram |
 | `/servizi` | Tre strade (alimentazione naturale, consulenza 1:1, opportunità lavorative) · come funziona · CTA |
 | `/articoli`, `/articoli/[slug]` | Blog con ricerca e categorie · articolo con indice, condivisione, correlati |
-| `/eventi`, `/eventi/[slug]` | Prossimo incontro in evidenza, altri appuntamenti · pagina evento con "Riserva il tuo posto" e "Aggiungi al calendario" |
+| `/eventi`, `/eventi/[slug]` | Prossimo incontro in evidenza, altri appuntamenti, archivio degli eventi passati · pagina evento con "Riserva il tuo posto" e "Aggiungi al calendario" |
 
 ## Brand System "Branco", materiale vetro
 

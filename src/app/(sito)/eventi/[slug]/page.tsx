@@ -43,7 +43,11 @@ export default async function EventoPage(props: PageProps<'/eventi/[slug]'>) {
         eventAttendanceMode: online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
         location: online ? { '@type': 'VirtualLocation', url: absoluteUrl(`/eventi/${e.slug}`) } : { '@type': 'Place', name: e.locationLabel ?? 'Da definire' },
         organizer: { '@id': `${SITE_URL}/#andrea` },
-        ...(e.free ? { isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: e.reserveUrl ?? absoluteUrl(`/eventi/${e.slug}`) } } : {}),
+        ...(e.free ? { isAccessibleForFree: true } : {}),
+        // Un evento già svolto non si può più prenotare: niente offerta.
+        ...(e.free && e.status === 'upcoming'
+          ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: e.reserveUrl ?? absoluteUrl(`/eventi/${e.slug}`) } }
+          : {}),
       }
     : null;
 

@@ -60,6 +60,13 @@ Markdown, e non mostra più "Riserva il tuo posto". Le pagine con date (home,
 eventi) si rigenerano ogni 12 ore (`revalidate`), così il "prossimo incontro"
 resta vero anche senza un nuovo deploy.
 
+Gli eventi già svolti **non si tolgono**: restano in `/eventi`, nella sezione
+"Eventi passati" (dal più recente), con la data nella piastrella e la pagina
+raggiungibile. Così chi arriva sul sito vede che gli incontri si fanno davvero e
+può rileggere di cosa si è parlato. Cosa cambia a evento finito: niente
+"Riserva il tuo posto" né calendario, niente offerta nei dati strutturati
+(`Offer`), e il testo della pagina va riscritto al passato.
+
 ## Fogli e cronologia
 
 Aprire il questionario o il menu aggiunge un passo alla cronologia: il gesto
@@ -201,3 +208,34 @@ rifiuta l'intestazione nella regola RSC, ripiega da solo.
 
 Il limite di invii dei questionari legge l'IP da `CF-Connecting-IP`. Dettagli e
 perché in [`cloudflare.md`](cloudflare.md).
+
+## La trama in hero: solo CSS, sfumata
+
+La hero della home ha dietro una trama di zampine e crocchette
+(`--pattern-paws`, `.pattern` in `globals.css`). È una tessera SVG nel CSS (come
+`--paw` e `--tick`): nessun file in più da scaricare e nessun JavaScript nuovo.
+Resta in filigrana (zampine dritte, niente rotazioni) e una maschera la spegne
+verso il testo: si accende attorno alla foto, dove il vetro ha qualcosa dietro.
+Con la foto sull'altro lato della pagina, o in un'altra sezione scura, basta
+cambiare la maschera (`--pattern-mask`).
+
+L'effetto è fatto di tre parti, tutte leggere. L'entrata è una dissolvenza in
+sola opacità. La deriva allo scroll è il `data-speed` che il motore già conosce
+(lo strato è più alto del riquadro del 12%, così i bordi non si scoprono mai).
+La maschera sta sul contenitore fermo, non sullo strato che si muove. Con
+"riduci movimento" lo strato resta fermo e visibile.
+
+Misurata come il resto (build di produzione, telefono medio simulato 412×823,
+CPU 4× più lenta, Chromium senza GPU, 3 prove con e 3 senza trama):
+
+| | Con la trama | Senza |
+|---|---|---|
+| TBT in caricamento (intervallo delle prove) | 187–394 ms | 171–516 ms |
+| Scroll di 2,5 s: frame mediano | 16,7 ms | 16,7 ms |
+| Frame oltre i 33 ms, su circa 146 | 0–2 | 0 |
+
+Il TBT è dentro il rumore da una prova all'altra: non c'è JavaScript nuovo, e
+la differenza non si distingue. Nello scroll i frame lenti sono pochissimi.
+Chromium headless compone su CPU, quindi per la maschera è un caso pessimistico
+rispetto a un telefono con la GPU; ma non è una prova su un telefono vero. Se lì
+si vedessero scatti, il primo passo è togliere il `data-speed` dallo strato.

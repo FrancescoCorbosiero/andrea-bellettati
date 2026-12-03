@@ -7,7 +7,8 @@ import { waLink } from '@/lib/site';
 
 /** La data in una piastrella marrone: giorno grande, mese, ora. */
 export function DateTile({ event, size = 'md' }: { event: EventEntry; size?: 'md' | 'sm' }) {
-  const scheduled = event.status === 'upcoming' && event.date;
+  // La data si vede anche per gli eventi già svolti: l'archivio la mostra com'era.
+  const dated = (event.status === 'upcoming' || event.status === 'past') && event.date;
   return (
     <div
       aria-hidden
@@ -15,14 +16,14 @@ export function DateTile({ event, size = 'md' }: { event: EventEntry; size?: 'md
         size === 'md' ? 'aspect-[0.9] w-[150px] p-3.5' : 'aspect-square w-[92px] p-2'
       }`}
     >
-      {scheduled && event.date ? (
+      {dated && event.date ? (
         <>
           <span className="text-[12px] font-[700] uppercase tracking-[0.08em] text-peach">{eventMonth(event.date)}</span>
           <span className={`font-[family-name:var(--font-poster)] leading-none ${size === 'md' ? 'text-[64px]' : 'text-[38px]'}`}>{eventDay(event.date)}</span>
           {size === 'md' && <span className="min-w-[70%] border-t border-dashed border-white/30 pt-1.5 text-[13.5px] text-cream-ink/80">ore {eventTime(event.date)}</span>}
         </>
       ) : (
-        <span className={`font-[family-name:var(--font-script)] leading-[1.05] ${size === 'md' ? 'text-[32px]' : 'text-[21px]'}`}>{event.whenLabel ?? 'In arrivo'}</span>
+        <span className={`font-[family-name:var(--font-script)] leading-[1.05] ${size === 'md' ? 'text-[32px]' : 'text-[21px]'}`}>{event.whenLabel ?? (event.status === 'past' ? 'Già svolto' : 'In arrivo')}</span>
       )}
     </div>
   );

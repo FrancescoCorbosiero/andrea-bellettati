@@ -1,12 +1,11 @@
 ---
 title: "Il mio barboncino non mangia: cause e cosa c'è dietro"
 date: 2026-11-19
-excerpt: "Il tuo barboncino non mangia? Non è un capriccio, è un segnale. Scopri le cause da considerare e iscriviti alla serata gratuita di TeamNutrizione."
+excerpt: "Il tuo barboncino non mangia? Non è un capriccio, è un segnale. Scopri le cause da considerare e cosa c'è dietro."
 category: "Alimentazione"
 status: "published"
 featured: true
 placeholderLabel: "BARBONCINO"
-event: "barboncini"
 ---
 
 Il mio cane non mangiava. Ed è da qui che è nata la nostra attività.
@@ -118,17 +117,3 @@ percorso parte dall'osservazione del singolo caso.
 Se il cane è apatico, non beve o dimagrisce rapidamente, non aspettare:
 contatta subito il veterinario. Se sta seguendo una terapia, non sospenderla
 mai da solo: parlane sempre con chi l'ha prescritta.
-
-## Vieni alla serata gratuita del 1° dicembre
-
-**Martedì 1 dicembre 2026, alle 21:00**, TeamNutrizione organizza una serata
-online gratuita su Google Meet: **"Il mio Barboncino non mangia: cause e
-rimedi"**. Un momento per capire che cosa può esserci dietro l'inappetenza, con
-un tono accogliente e senza giudizio, aperto a proprietari, professionisti e
-persone in formazione.
-
-Chi partecipa ha diritto a una **consulenza gratuita di 45 minuti** con il
-nostro team.
-
-[Iscriviti gratis alla serata](https://forms.gle/o2kcoVrvTbGggTK5A) ·
-[tutti i dettagli dell'evento](/eventi/barboncini)
