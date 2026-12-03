@@ -408,39 +408,53 @@
   .text-link:hover { border-color: var(--color-peach-deep); gap: 11px; }
   .on-dark .text-link { color: var(--color-peach); }
 
-  /* ── Trama: zampine e crocchette in filigrana ────────────
-     Un fondo scuro con qualcosa dietro: la trama sta sotto ai contenuti
-     (il genitore deve essere `isolate`), si spegne ai bordi con una maschera
-     e, con data-speed sul .pattern-tile, deriva piano con lo scroll. Solo
-     CSS: nessun JavaScript in più. */
+  /* ── Trama: zampine e crocchette dietro a una hero ────────
+     Sta sotto ai contenuti (il genitore deve essere `relative isolate`), si
+     spegne con una maschera e, con data-speed sul .pattern-tile, deriva
+     piano con lo scroll. Si mette con <HeroPattern /> (components/ui).
+     Solo CSS: nessun JavaScript in più. Le maschere:
+       (default)       "side": un alone che parte dal bordo destro, per le
+                       hero con la foto a destra o il vuoto a destra;
+       .pattern-halo   un alone a destra a metà altezza, spento prima dei
+                       bordi alto e basso: per le testate chiare senza
+                       sfondo, dove un taglio netto si vedrebbe. */
   .pattern {
+    --pattern-size: clamp(132px, 12vw, 176px);
+    --pattern-mask:
+      radial-gradient(100% 30% at 90% 6%, #000 0%, rgb(0 0 0 / 0.7) 50%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(100% 26% at 86% 97%, #000 0%, rgb(0 0 0 / 0.7) 50%, rgb(0 0 0 / 0) 100%),
+      radial-gradient(70% 18% at 100% 50%, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0) 100%);
     position: absolute;
     inset: 0;
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    --pattern-mask:
-      radial-gradient(100% 30% at 86% 90%, #000 0%, rgb(0 0 0 / 0.5) 50%, rgb(0 0 0 / 0) 100%),
-      radial-gradient(85% 24% at 100% 3%, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0) 100%),
-      radial-gradient(55% 14% at 100% 52%, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 100%);
     -webkit-mask-image: var(--pattern-mask);
     mask-image: var(--pattern-mask);
   }
   @media (min-width: 1024px) {
     .pattern {
-      --pattern-mask:
-        radial-gradient(44% 72% at 84% 42%, #000 0%, rgb(0 0 0 / 0.55) 46%, rgb(0 0 0 / 0) 100%),
-        radial-gradient(30% 40% at 100% 0%, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0) 100%),
-        radial-gradient(30% 40% at 62% 100%, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 100%),
-        radial-gradient(26% 36% at 0% 100%, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 100%);
+      --pattern-mask: radial-gradient(86% 125% at 100% 46%, #000 0%, rgb(0 0 0 / 0.92) 30%, rgb(0 0 0 / 0.42) 58%, rgb(0 0 0 / 0) 88%);
+    }
+  }
+  .pattern-halo {
+    --pattern-mask: radial-gradient(90% 54% at 100% 50%, #000 0%, rgb(0 0 0 / 0.65) 42%, rgb(0 0 0 / 0) 92%);
+  }
+  @media (min-width: 1024px) {
+    .pattern-halo {
+      --pattern-mask: radial-gradient(38% 54% at 100% 50%, #000 0%, rgb(0 0 0 / 0.65) 42%, rgb(0 0 0 / 0) 92%);
     }
   }
   /* Più alta del riquadro: la deriva non scopre mai i bordi. */
   .pattern-tile {
     position: absolute;
     inset: -12% 0;
-    background: var(--pattern-paws) 0 0 / clamp(120px, 11vw, 144px);
-    opacity: 0.17;
+    background: var(--pattern-paws) 0 0 / var(--pattern-size);
+    opacity: 0.34;
+  }
+  .pattern-light .pattern-tile {
+    background-image: var(--pattern-paws-light);
+    opacity: 0.3;
   }
 
   /* ── Testo lungo (articoli) ─────────────────────────────── */
@@ -498,8 +512,10 @@
 
 :root {
   --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 44'%3E%3Cellipse cx='12' cy='15' rx='4.3' ry='5.8'/%3E%3Cellipse cx='21' cy='10' rx='4.3' ry='6'/%3E%3Cellipse cx='30' cy='11' rx='4.3' ry='6'/%3E%3Cellipse cx='38.5' cy='16' rx='4.3' ry='5.6'/%3E%3Cellipse cx='25' cy='29' rx='9.5' ry='8'/%3E%3C/svg%3E");
-  /* Trama: zampine e crocchette a scacchiera, dritte (niente rotazioni). Per i fondi scuri. */
-  --pattern-paws: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cg fill='%23f1f2ea'%3E%3Cg transform='translate(21 25) scale(.6)'%3E%3Cellipse cx='12' cy='15' rx='4.3' ry='5.8'/%3E%3Cellipse cx='21' cy='10' rx='4.3' ry='6'/%3E%3Cellipse cx='30' cy='11' rx='4.3' ry='6'/%3E%3Cellipse cx='38.5' cy='16' rx='4.3' ry='5.6'/%3E%3Cellipse cx='25' cy='29' rx='9.5' ry='8'/%3E%3C/g%3E%3Cg transform='translate(120.5 99) scale(-.5 .5)'%3E%3Cellipse cx='12' cy='15' rx='4.3' ry='5.8'/%3E%3Cellipse cx='21' cy='10' rx='4.3' ry='6'/%3E%3Cellipse cx='30' cy='11' rx='4.3' ry='6'/%3E%3Cellipse cx='38.5' cy='16' rx='4.3' ry='5.6'/%3E%3Cellipse cx='25' cy='29' rx='9.5' ry='8'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23f4a98a'%3E%3Ccircle cx='110' cy='34' r='5.6' stroke-width='2.6'/%3E%3Ccircle cx='34' cy='112' r='4.4' stroke-width='2.2'/%3E%3C/g%3E%3Ccircle cx='72' cy='74' r='2.2' fill='%23f4a98a'/%3E%3C/svg%3E");
+  /* Trama: zampine e crocchette a scacchiera, dritte (niente rotazioni). Una per i
+     fondi scuri (crema e pesca) e una per i chiari (salvia e pesca scuro). */
+  --pattern-paws: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23f1f2ea'%3E%3Cg transform='translate(22 26) scale(.72)'%3E%3Cellipse cx='12' cy='15' rx='4.3' ry='5.8'/%3E%3Cellipse cx='21' cy='10' rx='4.3' ry='6'/%3E%3Cellipse cx='30' cy='11' rx='4.3' ry='6'/%3E%3Cellipse cx='38.5' cy='16' rx='4.3' ry='5.6'/%3E%3Cellipse cx='25' cy='29' rx='9.5' ry='8'/%3E%3C/g%3E%3Cg transform='translate(135 109) scale(-.6 .6)'%3E%3Cellipse cx='12' cy='15' rx='4.3' ry='5.8'/%3E%3Cellipse cx='21' cy='10' rx='4.3' ry='6'/%3E%3Cellipse cx='30' cy='11' rx='4.3' ry='6'/%3E%3Cellipse cx='38.5' cy='16' rx='4.3' ry='5.6'/%3E%3Cellipse cx='25' cy='29' rx='9.5' ry='8'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23f4a98a'%3E%3Ccircle cx='122' cy='38' r='6.4' stroke-width='3'/%3E%3Ccircle cx='38' cy='124' r='5' stroke-width='2.6'/%3E%3C/g%3E%3Ccircle cx='80' cy='82' r='2.8' fill='%23f4a98a'/%3E%3C/svg%3E");
+  --pattern-paws-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%236f8b60'%3E%3Cg transform='translate(22 26) scale(.72)'%3E%3Cellipse cx='12' cy='15' rx='4.3' ry='5.8'/%3E%3Cellipse cx='21' cy='10' rx='4.3' ry='6'/%3E%3Cellipse cx='30' cy='11' rx='4.3' ry='6'/%3E%3Cellipse cx='38.5' cy='16' rx='4.3' ry='5.6'/%3E%3Cellipse cx='25' cy='29' rx='9.5' ry='8'/%3E%3C/g%3E%3Cg transform='translate(135 109) scale(-.6 .6)'%3E%3Cellipse cx='12' cy='15' rx='4.3' ry='5.8'/%3E%3Cellipse cx='21' cy='10' rx='4.3' ry='6'/%3E%3Cellipse cx='30' cy='11' rx='4.3' ry='6'/%3E%3Cellipse cx='38.5' cy='16' rx='4.3' ry='5.6'/%3E%3Cellipse cx='25' cy='29' rx='9.5' ry='8'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23d0673f'%3E%3Ccircle cx='122' cy='38' r='6.4' stroke-width='3'/%3E%3Ccircle cx='38' cy='124' r='5' stroke-width='2.6'/%3E%3C/g%3E%3Ccircle cx='80' cy='82' r='2.8' fill='%23d0673f'/%3E%3C/svg%3E");
   --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.2 5.8 10 11 4.2' fill='none' stroke='%2315190f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 

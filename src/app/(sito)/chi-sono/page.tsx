@@ -9,6 +9,7 @@ import { Heart } from 'lucide-react';
 import { ArrowIcon, PawIcon } from '@/components/icons';
 import CtaBand from '@/components/ui/CtaBand';
 import Polaroid from '@/components/ui/Polaroid';
+import HeroPattern from '@/components/ui/HeroPattern';
 import SectionHead from '@/components/ui/SectionHead';
 import { pageMetadata } from '@/lib/seo';
 import { CONSULENZA_HREF, IG_HANDLE, IG_URL, STATS, formatNumber } from '@/lib/site';
@@ -64,10 +65,11 @@ export default function ChiSonoPage() {
     <>
       {/* HERO: un biglietto da visita */}
       <section
-        className="on-dark relative overflow-hidden"
+        className="on-dark relative isolate overflow-hidden"
         aria-labelledby="cs-title"
         style={{ background: 'radial-gradient(50% 60% at 78% 40%, rgb(244 169 138 / 0.2), rgb(244 169 138 / 0) 72%), var(--color-olive)' }}
       >
+        <HeroPattern />
         <div className="wrap grid items-center gap-14 pb-20 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
           <div className="flex flex-col items-start gap-5">
             <span className="eyebrow intro">Chi sono</span>

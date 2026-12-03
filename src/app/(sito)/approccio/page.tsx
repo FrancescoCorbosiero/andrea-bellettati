@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import riverPhoto from '@/assets/consulenza.jpg';
 import { ArrowIcon, HandUnderline } from '@/components/icons';
+import HeroPattern from '@/components/ui/HeroPattern';
 import SectionHead from '@/components/ui/SectionHead';
 import { pageMetadata } from '@/lib/seo';
 import { CONSULENZA_HREF, TEAM_HREF } from '@/lib/site';
@@ -50,13 +51,14 @@ export default function ApproccioPage() {
     <>
       {/* HERO */}
       <section
-        className="on-dark relative overflow-hidden"
+        className="on-dark relative isolate overflow-hidden"
         aria-labelledby="a-title"
         style={{
           background:
             'radial-gradient(50% 64% at 80% 36%, rgb(111 139 96 / 0.34), rgb(111 139 96 / 0) 72%), radial-gradient(40% 50% at 0% 100%, rgb(111 139 96 / 0.18), rgb(111 139 96 / 0) 70%), var(--color-deep)',
         }}
       >
+        <HeroPattern />
         <div className="wrap grid items-center gap-12 pb-20 pt-10 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div className="flex flex-col items-start gap-6">
             <span className="eyebrow intro">Il mio approccio</span>

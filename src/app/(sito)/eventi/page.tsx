@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { DateTile, EventActions, EventMeta } from '@/components/events/EventCard';
 import { ArrowIcon, WhatsAppIcon } from '@/components/icons';
 import JsonLd from '@/components/seo/JsonLd';
+import HeroPattern from '@/components/ui/HeroPattern';
 import SectionHead from '@/components/ui/SectionHead';
 import { getEvents, nextEvent, type EventEntry } from '@/lib/content';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
@@ -48,7 +49,8 @@ export default function EventiPage() {
 
   return (
     <>
-      <section className="pb-10 pt-10 lg:pt-16" aria-labelledby="ev-title">
+      <section className="relative isolate pb-10 pt-10 lg:pt-16" aria-labelledby="ev-title">
+        <HeroPattern tone="light" fade="halo" />
         <div className="wrap">
           <SectionHead
             as="h1"

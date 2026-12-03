@@ -5,6 +5,7 @@ import { GraduationCap, Laptop } from 'lucide-react';
 import TeamFlow from '@/components/flows/TeamFlow';
 import ProfileWall from '@/components/team/ProfileWall';
 import { ArrowIcon } from '@/components/icons';
+import HeroPattern from '@/components/ui/HeroPattern';
 import SectionHead from '@/components/ui/SectionHead';
 import { pageMetadata } from '@/lib/seo';
 
@@ -80,13 +81,14 @@ export default function LavoraConNoiPage() {
 
       {/* HERO */}
       <section
-        className="on-dark section"
+        className="on-dark section relative isolate"
         aria-labelledby="l-title"
         style={{
           background:
             'radial-gradient(50% 64% at 80% 36%, rgb(111 139 96 / 0.34), rgb(111 139 96 / 0) 72%), radial-gradient(40% 50% at 0% 100%, rgb(111 139 96 / 0.18), rgb(111 139 96 / 0) 70%), var(--color-deep)',
         }}
       >
+        <HeroPattern />
         <div className="wrap flex flex-col items-start gap-6">
           <span className="eyebrow intro">Lavora con noi · TeamNutrizione</span>
           <h1 id="l-title" className="max-w-[12em] text-[clamp(48px,7vw,96px)] leading-[0.92]">

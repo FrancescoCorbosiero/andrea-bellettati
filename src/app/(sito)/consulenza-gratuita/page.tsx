@@ -6,6 +6,7 @@ import { Mail, Phone } from 'lucide-react';
 import ConsultInline from '@/components/flows/ConsultInline';
 import { ArrowIcon, InstagramIcon, WhatsAppIcon } from '@/components/icons';
 import Polaroid from '@/components/ui/Polaroid';
+import HeroPattern from '@/components/ui/HeroPattern';
 import SectionHead from '@/components/ui/SectionHead';
 import { pageMetadata } from '@/lib/seo';
 import { EMAIL, IG_HANDLE, IG_URL, PHONE, PHONE_DISPLAY, TEAM_HREF, waLink } from '@/lib/site';
@@ -43,7 +44,8 @@ export default function ConsulenzaPage() {
   return (
     <>
       {/* HERO: il pitch e il questionario nello stesso schermo */}
-      <section className="relative overflow-hidden pb-20 pt-8 lg:pt-14" aria-labelledby="c-title">
+      <section className="relative isolate overflow-hidden pb-20 pt-8 lg:pt-14" aria-labelledby="c-title">
+        <HeroPattern tone="light" />
         <div className="wrap grid items-start gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <div className="flex flex-col items-start gap-6 lg:sticky lg:top-28">
             <span className="eyebrow intro">Consulenza gratuita · 45&apos;</span>

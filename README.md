@@ -68,7 +68,7 @@ src/
     motion/                  # MotionPage (per pagina) e SmoothScroll (Lenis, ancore, per tutta la visita)
     flows/                   # i due questionari Konsta: useFlow, ConsultFlow, TeamFlow, fields (widget)
     layout/                  # SiteHeader, MobileTabbar (Konsta), SiteFooter, Logo
-    home/ blog/ events/ team/ ui/ seo/
+    home/ blog/ events/ team/ ui/ seo/   # ui/HeroPattern: la trama di zampine dietro alle hero
   content/articoli/*.md      # articoli (lo slug è il nome del file)
   content/eventi/*.md        # eventi
   lib/

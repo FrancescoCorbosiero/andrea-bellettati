@@ -3,6 +3,7 @@ import Link from 'next/link';
 import heroPortrait from '@/assets/home-hero.jpg';
 import bowl from '@/assets/home-ciotola.jpg';
 import { ArrowIcon, HandUnderline } from '@/components/icons';
+import HeroPattern from '@/components/ui/HeroPattern';
 import type { EventEntry } from '@/lib/content';
 import { eventDay, eventMonth, eventTime } from '@/lib/dates';
 import { CONSULENZA_HREF, TEAM_HREF } from '@/lib/site';
@@ -26,10 +27,7 @@ export default function HomeHero({ event }: { event?: EventEntry & { date: Date 
           'radial-gradient(48% 62% at 76% 42%, rgb(244 169 138 / 0.3), rgb(244 169 138 / 0) 72%), radial-gradient(38% 52% at 6% 100%, rgb(201 169 106 / 0.2), rgb(201 169 106 / 0) 70%), radial-gradient(30% 40% at 100% 0%, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 70%), var(--color-bark)',
       }}
     >
-      {/* La trama di zampine: dietro a tutto, sfumata, con una deriva lenta allo scroll. */}
-      <div aria-hidden className="pattern">
-        <div className="pattern-tile" data-speed="0.1" />
-      </div>
+      <HeroPattern />
       <div className="wrap grid items-center gap-12 pb-20 pt-8 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-16">
         <div className="relative z-10 flex flex-col items-start gap-6">
           {event && <HeroEvent event={event} />}

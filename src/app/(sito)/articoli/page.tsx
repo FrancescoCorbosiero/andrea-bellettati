@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import BlogIndex from '@/components/blog/BlogIndex';
 import { ArrowIcon, InstagramIcon, WhatsAppIcon } from '@/components/icons';
+import HeroPattern from '@/components/ui/HeroPattern';
 import SectionHead from '@/components/ui/SectionHead';
 import JsonLd from '@/components/seo/JsonLd';
 import { categories, getArticles } from '@/lib/content';
@@ -26,7 +27,8 @@ export default function ArticoliPage() {
 
   return (
     <>
-      <section className="pb-10 pt-10 lg:pt-16" aria-labelledby="blog-title">
+      <section className="relative isolate pb-10 pt-10 lg:pt-16" aria-labelledby="blog-title">
+        <HeroPattern tone="light" fade="halo" />
         <div className="wrap">
           <SectionHead
             as="h1"
