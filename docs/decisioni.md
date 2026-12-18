@@ -262,3 +262,34 @@ sole prove la mediana oscillava da una parte e dall'altra (241 contro 358, poi
 caso pessimistico rispetto a un telefono con la GPU; ma non è una prova su un
 telefono vero. Se lì si vedessero scatti, il primo passo è togliere il
 `data-speed` dallo strato.
+
+## Blog: blocchi interattivi nel Markdown e audit da telefono
+
+Gli articoli restano Markdown, ma possono contenere quattro **blocchi speciali**,
+scritti come recinti di codice (sintassi in testa a `renderArticle`, in
+`src/lib/content.ts`): `carte` (il gioco "si può o non si può"), `checklist`
+(lista da spuntare, ricordata dal browser), `avviso` (riquadro pesca) e
+`schede` (griglia di schede, una per `### titolo`). Così un contenuto come la
+guida di Natale entra nel blog senza HTML a mano e senza un secondo stile:
+Andrea scrive righe di testo, il sito impagina con il Brand System. Solo le
+carte e la lista arrivano nel browser (componenti client piccoli, senza
+librerie nuove); avviso e schede sono HTML del server. Senza JavaScript le
+carte mostrano già la risposta e la lista è fatta di caselle normali. Le carte
+non si capovolgono in 3D (niente rotazioni): la risposta compare con una
+dissolvenza.
+
+Dall'audit del blog su telefono (390×844) e desktop (1440×900):
+
+- **Indice**: le card su telefono erano una per schermata (tessera 16:10 alta
+  ~215 px). Ora sotto i 640 px sono righe: tessera a sinistra, titolo e due
+  righe di sommario a destra. La pagina passa da circa 7.300 a 4.400 px.
+- **Categorie**: su telefono andavano a capo su tre righe; ora scorrono in una
+  riga sola fino al bordo dello schermo.
+- **In evidenza**: l'articolo in evidenza compariva due volte (in alto e primo
+  nella griglia). Ora nella griglia torna solo quando cerchi o filtri.
+- **Articolo**: la colonna di testo era larga 816 px (circa 90 battute per
+  riga); ora 44rem (circa 70), con il testo a 17,5 px sul telefono. Su desktop
+  l'indice sta fermo di lato e accende la sezione che stai leggendo; sul
+  telefono resta in testa. La trama di zampine c'è anche dietro alla testata
+  dell'articolo (prima mancava, unica testata del sito senza), e se
+  l'articolo ha una `cover` ora si vede anche in pagina, non solo nella card.

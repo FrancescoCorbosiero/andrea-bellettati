@@ -458,7 +458,13 @@
   }
 
   /* ── Testo lungo (articoli) ─────────────────────────────── */
-  .prose-ab { font-size: 18.5px; line-height: 1.7; color: var(--color-ink-soft); }
+  /* 17.5px sul telefono, 18.5 da tablet in su: righe da 60–72 battute. */
+  .prose-ab { font-size: 17.5px; line-height: 1.7; color: var(--color-ink-soft); }
+  @media (width >= 40rem) { .prose-ab { font-size: 18.5px; } }
+  /* Dentro schede e riquadri: testo più raccolto. */
+  .prose-ab.prose-tight { font-size: 16px; line-height: 1.55; }
+  .prose-ab.prose-tight > * + * { margin-top: 0.7em; }
+  .slab-peach .prose-ab, .slab-peach .prose-ab strong { color: var(--color-ink); }
   .prose-ab > * + * { margin-top: 1.1em; }
   .prose-ab h2 {
     margin-top: 1.9em;

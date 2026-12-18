@@ -3,6 +3,18 @@
 
 export type Heading = { id: string; text: string };
 
+/* Blocchi speciali dentro il Markdown di un articolo: un recinto ```nome … ```
+   diventa un pezzo interattivo o una scheda (vedi renderArticle in content.ts). */
+/** Una carta del gioco "si può o non si può": ok = sì, va bene. */
+export type QuizCard = { ok: boolean; title: string; hint: string; answer: string };
+
+export type ArticleBlock =
+  | { kind: 'html'; html: string }
+  | { kind: 'carte'; cards: QuizCard[] }
+  | { kind: 'checklist'; id: string; items: string[] }
+  | { kind: 'avviso'; html: string }
+  | { kind: 'schede'; cards: { title: string; html: string }[] };
+
 export type Article = {
   slug: string;
   title: string;

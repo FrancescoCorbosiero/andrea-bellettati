@@ -68,7 +68,7 @@ export default function ArticoliPage() {
 
       <section className="pb-[clamp(64px,8vw,110px)]" aria-label="Tutti gli articoli">
         <div className="wrap">
-          <BlogIndex articles={articles} categories={categories(articles)} />
+          <BlogIndex articles={articles} categories={categories(articles)} featured={featured?.slug} />
           <p className="mt-10 flex flex-wrap items-center gap-2 text-[15.5px] text-ink-soft">
             Pubblico nuovi contenuti prima su Instagram. Seguimi su{' '}
             <a className="text-link" href={IG_URL} target="_blank" rel="noopener">

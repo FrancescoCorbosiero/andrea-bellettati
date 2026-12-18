@@ -68,9 +68,9 @@ const eventSchema = z.object({
 export type ArticleData = z.infer<typeof articleSchema>;
 export type EventData = z.infer<typeof eventSchema>;
 
-export type { Article, EventEntry, Heading } from './content-shared';
+export type { Article, ArticleBlock, EventEntry, Heading, QuizCard } from './content-shared';
 export { CATEGORY_TONE } from './content-shared';
-import type { Article, EventEntry, Heading } from './content-shared';
+import type { Article, ArticleBlock, EventEntry, Heading, QuizCard } from './content-shared';
 
 function readDir<T>(dir: string, schema: z.ZodType<T>): (T & { slug: string; body: string })[] {
   const full = path.join(ROOT, dir);
@@ -173,6 +173,94 @@ export async function renderMarkdown(md: string): Promise<{ html: string; headin
     .use(rehypeStringify)
     .process(md);
   return { html: String(file), headings };
+}
+
+/* ── Articoli con i blocchi speciali ──────────────────────────────────
+   Dentro il Markdown, un recinto con il nome del blocco:
+
+   ```carte                      gioco "si può o non si può" (una carta per riga)
+   no | Panettone | con uvetta | Contiene uvetta, tossica anche in poche quantità.
+   sì | Carota cruda | a bastoncini | Al naturale va bene.
+   ```
+
+   ```checklist                  lista da spuntare, ricordata dal browser
+   - Ciotole per acqua e cibo
+   ```
+
+   ```avviso                     riquadro in evidenza (Markdown dentro)
+   **Ha mangiato qualcosa della lista rossa?** Chiama subito il veterinario.
+   ```
+
+   ```schede                     griglia di schede: ogni "### Titolo" ne apre una
+   ### Un angolo tutto suo
+   Una stanza tranquilla…
+   ```
+
+   Il resto è Markdown normale. Andrea scrive, il sito impagina. */
+
+const FENCE = /^```(carte|checklist|avviso|schede)[ \t]*\n([\s\S]*?)\n```[ \t]*$/gm;
+
+const parseCards = (body: string, where: string): QuizCard[] =>
+  body
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [verdict, title, hint, answer] = line.split('|').map((x) => x.trim());
+      const v = verdict?.toLowerCase();
+      if (!title || !answer || !(v === 'sì' || v === 'si' || v === 'no')) {
+        throw new Error(`Carta non valida in ${where}: "${line}" (serve: sì|no | nome | sotto il nome | risposta)`);
+      }
+      return { ok: v !== 'no', title, hint: hint ?? '', answer };
+    });
+
+export async function renderArticle(md: string, slug: string): Promise<{ blocks: ArticleBlock[]; headings: Heading[] }> {
+  const blocks: ArticleBlock[] = [];
+  const headings: Heading[] = [];
+  const seen = new Set<string>();
+  const addHtml = async (chunk: string) => {
+    if (!chunk.trim()) return;
+    const r = await renderMarkdown(chunk);
+    for (const h of r.headings) {
+      if (seen.has(h.id)) continue;
+      seen.add(h.id);
+      headings.push(h);
+    }
+    blocks.push({ kind: 'html', html: r.html });
+  };
+  let last = 0;
+  let lists = 0;
+  for (const m of md.matchAll(FENCE)) {
+    await addHtml(md.slice(last, m.index));
+    last = m.index + m[0].length;
+    const kind = m[1];
+    const body = m[2] ?? '';
+    if (kind === 'carte') blocks.push({ kind, cards: parseCards(body, `articoli/${slug}.md`) });
+    else if (kind === 'checklist')
+      blocks.push({
+        kind,
+        id: `${slug}-${lists++}`,
+        items: body
+          .split('\n')
+          .map((l) => l.replace(/^\s*[-*]\s*/, '').trim())
+          .filter(Boolean),
+      });
+    else if (kind === 'avviso') blocks.push({ kind, html: (await renderMarkdown(body)).html });
+    else {
+      const cards = await Promise.all(
+        body
+          .split(/^###\s+/m)
+          .filter((c) => c.trim())
+          .map(async (c) => {
+            const [title, ...rest] = c.split('\n');
+            return { title: (title ?? '').trim(), html: (await renderMarkdown(rest.join('\n'))).html };
+          }),
+      );
+      blocks.push({ kind: 'schede', cards });
+    }
+  }
+  await addHtml(md.slice(last));
+  return { blocks, headings };
 }
 
 /** Le categorie del blog, nell'ordine in cui compaiono. */

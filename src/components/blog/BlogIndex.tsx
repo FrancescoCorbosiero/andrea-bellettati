@@ -16,7 +16,7 @@ const norm = (s: string) =>
  * L'indice del blog come in un'app: barra di ricerca iOS e categorie a
  * chip. Filtra mentre scrivi, senza ricaricare niente.
  */
-export default function BlogIndex({ articles, categories }: { articles: Article[]; categories: string[] }) {
+export default function BlogIndex({ articles, categories, featured }: { articles: Article[]; categories: string[]; featured?: string }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string | null>(null);
   const q = useDeferredValue(query);
@@ -24,12 +24,14 @@ export default function BlogIndex({ articles, categories }: { articles: Article[
   const shown = useMemo(() => {
     const words = norm(q).split(/\s+/).filter(Boolean);
     return articles.filter((a) => {
+      // L'articolo in evidenza sta già sopra: nella griglia torna solo quando cerchi o filtri.
+      if (!category && !words.length && a.slug === featured) return false;
       if (category && a.category !== category) return false;
       if (!words.length) return true;
       const hay = norm(`${a.title} ${a.excerpt} ${a.category}`);
       return words.every((w) => hay.includes(w));
     });
-  }, [articles, category, q]);
+  }, [articles, category, q, featured]);
 
   const chip = (value: string | null, label: string) => {
     const on = category === value;
@@ -39,7 +41,7 @@ export default function BlogIndex({ articles, categories }: { articles: Article[
         type="button"
         aria-pressed={on}
         onClick={() => setCategory(value)}
-        className={`h-10 rounded-full border px-4 text-[14.5px] font-[650] transition-[background-color,color,box-shadow] duration-200 ${
+        className={`h-10 shrink-0 rounded-full border px-4 text-[14.5px] font-[650] transition-[background-color,color,box-shadow] duration-200 ${
           on
             ? 'border-white/30 bg-ink text-cream-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.24),0_10px_22px_-10px_rgb(208_103_63/0.7)]'
             : 'border-white/90 bg-white/75 text-ink shadow-[var(--shadow-glass-s)] hover:bg-white'
@@ -58,12 +60,17 @@ export default function BlogIndex({ articles, categories }: { articles: Article[
             value={query}
             onInput={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
             onClear={() => setQuery('')}
-            placeholder="Cerca: prurito, etichette, crocchette…"
+            placeholder="Cerca: prurito, crocchette…"
             disableButton={false}
             inputId="blog-search"
           />
         </div>
-        <div role="group" aria-label="Categorie" className="flex flex-wrap gap-2">
+        {/* Sul telefono le categorie scorrono in una riga sola, fino al bordo dello schermo. */}
+        <div
+          role="group"
+          aria-label="Categorie"
+          className="-mx-[22px] flex snap-x gap-2 overflow-x-auto scroll-px-[22px] px-[22px] py-1.5 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden [&>*]:snap-start"
+        >
           {chip(null, 'Tutti')}
           {categories.map((c) => chip(c, c))}
         </div>
