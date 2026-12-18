@@ -23,21 +23,22 @@ export default function ArticleCard({ article, headingLevel = 'h3' }: { article:
     <>
       {article.cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- cover libera dal frontmatter (percorso in /public)
-        <img src={article.cover} alt={article.coverAlt ?? ''} loading="lazy" className="aspect-[16/10] w-full border-b border-ink/10 object-cover" />
+        <img src={article.cover} alt={article.coverAlt ?? ''} loading="lazy" className="w-[104px] shrink-0 border-r border-ink/10 object-cover sm:aspect-[16/10] sm:w-full sm:border-b sm:border-r-0" />
       ) : (
-        <div aria-hidden className={`relative flex aspect-[16/10] items-end overflow-hidden border-b border-ink/10 p-5 ${tone}`}>
-          <span className="relative z-10 font-[family-name:var(--font-poster)] text-[clamp(30px,3.2vw,40px)] uppercase leading-[0.9]">{article.category}</span>
-          <PawIcon size={130} className="absolute -right-3 -top-4 opacity-25" />
+        <div aria-hidden className={`relative flex w-[104px] shrink-0 items-end overflow-hidden border-r border-ink/10 p-5 sm:aspect-[16/10] sm:w-auto sm:border-b sm:border-r-0 ${tone}`}>
+          <span className="relative z-10 hidden font-[family-name:var(--font-poster)] text-[clamp(30px,3.2vw,40px)] uppercase leading-[0.9] sm:block">{article.category}</span>
+          <PawIcon size={130} className="absolute -right-3 -top-4 hidden opacity-25 sm:block" />
+          <PawIcon size={46} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-35 sm:hidden" />
         </div>
       )}
-      <div className="flex flex-1 flex-col gap-2.5 p-5 pb-6">
-        <p className="text-[13px] font-[700] text-ink-mute">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-4 sm:gap-2.5 sm:p-5 sm:pb-6">
+        <p className="text-[12.5px] font-[700] text-ink-mute sm:text-[13px]">
           {article.category} · {comingSoon ? <span className="text-peach-deep">In arrivo</span> : `${article.minutes} min`}
         </p>
-        <H className="font-[family-name:var(--font-sans)] text-[22px] font-[800] normal-case leading-[1.08] tracking-[-0.02em]">{article.title}</H>
-        <p className="text-[15.5px] leading-relaxed text-ink-soft">{article.excerpt}</p>
+        <H className="font-[family-name:var(--font-sans)] text-[18px] font-[800] normal-case leading-[1.12] tracking-[-0.02em] sm:text-[22px] sm:leading-[1.08]">{article.title}</H>
+        <p className="line-clamp-2 text-[14.5px] leading-snug text-ink-soft sm:line-clamp-none sm:text-[15.5px] sm:leading-relaxed">{article.excerpt}</p>
         {href && (
-          <span className="text-link mt-auto w-fit !text-[15px]">
+          <span className="text-link mt-auto hidden w-fit !text-[15px] sm:inline-flex">
             {article.externalUrl ? 'Apri su Instagram' : 'Approfondisci'} <ArrowIcon size={14} />
           </span>
         )}
@@ -45,7 +46,8 @@ export default function ArticleCard({ article, headingLevel = 'h3' }: { article:
     </>
   );
 
-  const cls = 'slab slab-lift flex h-full flex-col overflow-hidden !rounded-[24px]';
+  // Sul telefono la card è una riga (tessera a sinistra, testo a destra): più articoli a schermo.
+  const cls = 'slab slab-lift flex h-full flex-row overflow-hidden !rounded-[22px] sm:flex-col sm:!rounded-[24px]';
   if (!href) return <div className={`${cls} opacity-80`}>{inner}</div>;
   return article.externalUrl ? (
     <a href={href} target="_blank" rel="noopener" className={cls} data-tilt>

@@ -2,11 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleCard from '@/components/blog/ArticleCard';
+import ArticleToc from '@/components/blog/ArticleToc';
+import ArticleBody from '@/components/blog/blocks/ArticleBody';
+import HeroPattern from '@/components/ui/HeroPattern';
 import EventPromo from '@/components/events/EventPromo';
 import { ReadingProgress, ShareRow } from '@/components/blog/ArticleTools';
 import { ArrowIcon, WhatsAppIcon } from '@/components/icons';
 import JsonLd from '@/components/seo/JsonLd';
-import { getArticle, getArticles, openEvent, renderMarkdown } from '@/lib/content';
+import { getArticle, getArticles, openEvent, renderArticle } from '@/lib/content';
 import { longDate } from '@/lib/dates';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
 import { CONSULENZA_HREF, SITE_URL, absoluteUrl, waLink } from '@/lib/site';
@@ -32,7 +35,7 @@ export default async function ArticoloPage(props: PageProps<'/articoli/[slug]'>)
   const { slug } = await props.params;
   const a = getArticle(slug);
   if (!a) notFound();
-  const { html, headings } = await renderMarkdown(a.body);
+  const { blocks, headings } = await renderArticle(a.body, a.slug);
   const url = absoluteUrl(`/articoli/${a.slug}`);
   // Il prossimo evento: in fondo a ogni articolo; anche in testa se l'articolo è collegato proprio a lui.
   const event = openEvent();
@@ -58,46 +61,46 @@ export default async function ArticoloPage(props: PageProps<'/articoli/[slug]'>)
   return (
     <>
       <ReadingProgress />
-      <article className="pb-[clamp(56px,7vw,96px)] pt-8 lg:pt-12">
-        <header className="wrap-narrow flex flex-col items-start gap-5">
-          <Link href="/articoli" className="text-link !border-transparent !text-[15px] text-ink-mute hover:!border-peach">
-            <ArrowIcon size={14} className="rotate-180" /> Torna al blog
-          </Link>
-          <p className="flex flex-wrap items-center gap-2 text-[14px] font-[650] text-ink-mute">
-            <span className="pill pill-peach">{a.category}</span>
-            {a.minutes} min di lettura · {longDate(a.date)}
-          </p>
-          <h1 className="font-[family-name:var(--font-sans)] text-[clamp(36px,5vw,60px)] font-[800] normal-case leading-[1.02] tracking-[-0.035em]">{a.title}</h1>
-          <p className="lead">{a.excerpt}</p>
-          {promo && a.event === promo.slug && (
-            <div className="mt-2 w-full">
-              <EventPromo event={promo} compact />
-            </div>
+      <article className="relative isolate pb-[clamp(56px,7vw,96px)] pt-8 lg:pt-12">
+        {/* La trama solo dietro alla testata, non lungo tutto l'articolo. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(620px,90vh)]">
+          <HeroPattern tone="light" fade="halo" />
+        </div>
+        <div className="wrap grid grid-cols-[minmax(0,44rem)] justify-center lg:grid-cols-[minmax(0,44rem)_minmax(0,17rem)] lg:gap-x-[clamp(48px,6vw,88px)]">
+          <header className="flex max-w-[44rem] flex-col items-start gap-5 lg:col-start-1">
+            <Link href="/articoli" className="text-link !border-transparent !text-[15px] text-ink-mute hover:!border-peach">
+              <ArrowIcon size={14} className="rotate-180" /> Torna al blog
+            </Link>
+            <p className="flex flex-wrap items-center gap-2 text-[14px] font-[650] text-ink-mute">
+              <span className="pill pill-peach">{a.category}</span>
+              {a.minutes} min di lettura · <time dateTime={a.date.toISOString().slice(0, 10)}>{longDate(a.date)}</time>
+            </p>
+            <h1 className="font-[family-name:var(--font-sans)] text-[clamp(34px,5vw,58px)] font-[800] normal-case leading-[1.03] tracking-[-0.035em]">{a.title}</h1>
+            <p className="lead">{a.excerpt}</p>
+            {a.cover && (
+              // eslint-disable-next-line @next/next/no-img-element -- cover libera dal frontmatter (percorso in /public)
+              <img src={a.cover} alt={a.coverAlt ?? ''} className="slab mt-2 aspect-[16/9] w-full rounded-[22px] object-cover" />
+            )}
+            {promo && a.event === promo.slug && (
+              <div className="mt-2 w-full">
+                <EventPromo event={promo} compact />
+              </div>
+            )}
+          </header>
+
+          {headings.length >= 3 && (
+            <aside className="mt-8 max-w-[44rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[clamp(120px,12vw,170px)]">
+              <div className="lg:sticky lg:top-28">
+                <ArticleToc headings={headings} />
+              </div>
+            </aside>
           )}
-        </header>
 
-        {headings.length >= 3 && (
-          <nav aria-label="Indice dell'articolo" className="wrap-narrow mt-8">
-            <div className="slab slab-blush !rounded-[22px] p-6">
-              <p className="font-[family-name:var(--font-script)] text-[24px] leading-none text-peach-deep">In questo articolo</p>
-              <ol className="mt-3 grid gap-1.5 text-[15.5px] font-[650]">
-                {headings.map((h, i) => (
-                  <li key={h.id}>
-                    <a href={`#${h.id}`} className="inline-flex gap-2.5 hover:text-peach-deep">
-                      <span className="font-[family-name:var(--font-poster)] font-normal text-peach-deep">{String(i + 1).padStart(2, '0')}</span>
-                      {h.text}
-                    </a>
-                  </li>
-                ))}
-              </ol>
+          <div className="mt-10 max-w-[44rem] lg:col-start-1">
+            <ArticleBody blocks={blocks} />
+            <div className="mt-12 border-t border-ink/12 pt-6">
+              <ShareRow title={a.title} url={url} />
             </div>
-          </nav>
-        )}
-
-        <div className="wrap-narrow mt-10">
-          <div className="prose-ab" dangerouslySetInnerHTML={{ __html: html }} />
-          <div className="mt-12 border-t border-ink/12 pt-6">
-            <ShareRow title={a.title} url={url} />
           </div>
         </div>
         {promo && (
