@@ -2,11 +2,23 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { List, ListInput, Preloader } from 'konsta/react';
-import { ChevronLeft, Mail, Phone } from 'lucide-react';
+import { ChevronLeft, Mail, Phone, UserRound } from 'lucide-react';
 import { ArrowIcon, WhatsAppIcon } from '@/components/icons';
 import { AMBITI, EMPTY_TEAM, TEMPI, isEmail, isPhone, teamLines, teamSubject, teamWhatsAppText, type TeamDraft } from '@/lib/forms';
 import { EMAIL_PARTNER, PHONE, PHONE_DISPLAY, mailtoLink, waLink } from '@/lib/site';
-import { ChipGroup, FieldError, FieldLabel, GroupTitle, PrivacyNote, SegmentedChoice, StepBar, inputClass, listClass } from './fields';
+import {
+  ChipGroup,
+  FieldError,
+  FieldIcon,
+  FieldLabel,
+  GroupTitle,
+  PrivacyNote,
+  SegmentedChoice,
+  Signature,
+  StepBar,
+  inputClass,
+  listClass,
+} from './fields';
 import { useFlow, type Errors } from './useFlow';
 
 type Field = 'name' | 'email' | 'phone' | 'occupation' | 'inSector' | 'ambito' | 'why' | 'time';
@@ -80,7 +92,7 @@ export default function TeamFlow() {
     ) : null;
 
   const title = (text: ReactNode, sub?: ReactNode) => (
-    <div className="mb-5 px-1">
+    <div className="px-1">
       <h3 ref={titleRef} tabIndex={-1} className="text-[27px] leading-[1.05] tracking-[-0.025em] text-ink outline-none">
         {text}
       </h3>
@@ -111,10 +123,11 @@ export default function TeamFlow() {
   );
 
   const stepWho = (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title('Chi sei?', 'Tre righe e ci conosciamo. Ti ricontatto io, personalmente.')}
       <List strong inset className={listClass}>
         <ListInput
+          media={<FieldIcon icon={UserRound} />}
           label={<FieldLabel htmlFor={f.fid('name')}>Nome e cognome</FieldLabel>}
           error={err('name')}
           input={
@@ -122,6 +135,7 @@ export default function TeamFlow() {
           }
         />
         <ListInput
+          media={<FieldIcon icon={Mail} />}
           label={<FieldLabel htmlFor={f.fid('email')}>Email</FieldLabel>}
           error={err('email')}
           input={
@@ -129,6 +143,7 @@ export default function TeamFlow() {
           }
         />
         <ListInput
+          media={<FieldIcon icon={Phone} />}
           label={<FieldLabel htmlFor={f.fid('phone')}>Telefono</FieldLabel>}
           error={err('phone')}
           input={
@@ -140,7 +155,7 @@ export default function TeamFlow() {
   );
 
   const stepPath = (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title('Il tuo percorso.', 'Non serve un curriculum: mi basta capire da dove parti.')}
       <List strong inset className={listClass}>
         <ListInput
@@ -174,7 +189,7 @@ export default function TeamFlow() {
   );
 
   const stepProject = (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title('Il progetto.', 'Due righe sincere valgono più di una lettera di presentazione.')}
       <List strong inset className={listClass}>
         <ListInput
@@ -260,7 +275,7 @@ export default function TeamFlow() {
         Grazie, {d.name.trim().split(' ')[0] || 'davvero'}. Ti ricontatto io per un primo confronto, senza impegno: ti racconto
         come funziona il Team e capiamo insieme se fa per te.
       </p>
-      <p className="font-[family-name:var(--font-script)] text-[26px] text-peach-deep">— Andrea</p>
+      <Signature />
     </div>
   );
 
