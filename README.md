@@ -190,7 +190,8 @@ basso, per annunci, link in bio e QR: il questionario subito, poco intorno.
 - Accanto a ogni invio dei questionari c'è l'avviso con il link all'informativa;
   il link è anche nei piè di pagina del sito e delle campagne.
 - Niente banner: il sito non usa cookie di profilazione o di statistica, solo
-  `sessionStorage` (bozze e provenienza) e i cookie tecnici di Cloudflare. Un
+  `sessionStorage` (bozze e provenienza), `localStorage` (le spunte delle liste
+  negli articoli) e i cookie tecnici di Cloudflare. Un
   pixel di Meta o un tag di Google vorrebbero il consenso prima: banner e
   informativa da aggiornare insieme.
 - L'informativa dice che SES invia da un centro dati UE: `AWS_REGION` resta

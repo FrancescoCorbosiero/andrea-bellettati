@@ -40,7 +40,14 @@ export async function POST(req: Request) {
     refused('campo trappola compilato');
     return NextResponse.json({ ok: true });
   }
-  if (typeof data.elapsedMs === 'number' && data.elapsedMs < MIN_ELAPSED_MS) {
+  // Il sito manda sempre il tempo di compilazione: chi non lo manda non passa dal
+  // questionario. Errore vero (non finto successo): se capitasse a una persona, il
+  // questionario le offre WhatsApp, email e telefono.
+  if (typeof data.elapsedMs !== 'number' || !Number.isFinite(data.elapsedMs)) {
+    refused('tempo di compilazione mancante');
+    return NextResponse.json({ ok: false, error: 'invalid-payload' }, { status: 422 });
+  }
+  if (data.elapsedMs < MIN_ELAPSED_MS) {
     refused('compilato troppo in fretta');
     return NextResponse.json({ ok: true });
   }

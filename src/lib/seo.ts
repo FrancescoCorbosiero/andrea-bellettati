@@ -73,12 +73,15 @@ export function pageMetadata({
   type?: 'website' | 'article';
 }): Metadata {
   const plain = typeof title === 'string' ? title : title.absolute;
-  const images = image ? [{ url: image, alt: imageAlt ?? plain }] : undefined;
+  // Senza una foto la chiave `images` non deve proprio esserci: anche vuota
+  // spegnerebbe l'anteprima generata da opengraph-image.tsx.
+  const og = image ? { images: [{ url: image, alt: imageAlt ?? plain }] } : {};
+  const tw = image ? { images: [image] } : {};
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type, url: path, title: plain, description, images, locale: 'it_IT', siteName: SITE_NAME },
-    twitter: { card: 'summary_large_image', title: plain, description, images: image ? [image] : undefined },
+    openGraph: { type, url: path, title: plain, description, locale: 'it_IT', siteName: SITE_NAME, ...og },
+    twitter: { card: 'summary_large_image', title: plain, description, ...tw },
   };
 }
