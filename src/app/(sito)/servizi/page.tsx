@@ -180,7 +180,7 @@ export default function ServiziPage() {
         eyebrow="Pronto a iniziare?"
         title={
           <>
-            Il primo confronto è <span className="script !text-white [text-shadow:0_1px_0_rgb(208_103_63/0.55),0_4px_14px_rgb(140_60_30/0.3)]">sempre gratuito.</span>
+            Il primo confronto è <span className="script !text-white [text-shadow:0_1px_0_rgb(214_84_48/0.55),0_4px_14px_rgb(140_60_30/0.3)]">sempre gratuito.</span>
           </>
         }
       />

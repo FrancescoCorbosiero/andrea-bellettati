@@ -11,7 +11,7 @@ import { CONSULENZA_HREF, TEAM_HREF } from '@/lib/site';
 const FACTS = ['45 minuti al telefono', 'Piano scritto e firmato', 'Senza impegno'];
 
 /**
- * Hero: marrone pieno con una luce calda dietro le foto e una trama di
+ * Hero: blu profondo con una luce calda dietro le foto e una trama di
  * zampine in filigrana che si spegne verso il testo. A destra la foto
  * di Andrea in una cornice di vetro chiaro e, davanti, la ciotola. Le due
  * strade del sito (consulenza, Team) subito in vista. Se c'è un evento in
@@ -24,7 +24,7 @@ export default function HomeHero({ event }: { event?: EventEntry & { date: Date 
       aria-labelledby="hero-title"
       style={{
         background:
-          'radial-gradient(48% 62% at 76% 42%, rgb(244 169 138 / 0.3), rgb(244 169 138 / 0) 72%), radial-gradient(38% 52% at 6% 100%, rgb(201 169 106 / 0.2), rgb(201 169 106 / 0) 70%), radial-gradient(30% 40% at 100% 0%, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 70%), var(--color-bark)',
+          'radial-gradient(48% 62% at 76% 42%, rgb(255 150 116 / 0.3), rgb(255 150 116 / 0) 72%), radial-gradient(38% 52% at 6% 100%, rgb(111 187 224 / 0.2), rgb(111 187 224 / 0) 70%), radial-gradient(30% 40% at 100% 0%, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 70%), var(--color-bark)',
       }}
     >
       <HeroPattern />
@@ -77,13 +77,13 @@ export default function HomeHero({ event }: { event?: EventEntry & { date: Date 
             className="intro-photo absolute right-0 top-0 aspect-square w-[86%] rounded-[28px] border border-white/55"
             style={{
               ['--d' as string]: '0.2s',
-              backgroundColor: 'rgb(255 246 240 / 0.13)',
+              backgroundColor: 'rgb(240 249 255 / 0.13)',
               backgroundImage:
-                'radial-gradient(120% 85% at 0% 0%, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 52%), linear-gradient(315deg, rgb(244 169 138 / 0.28), rgb(244 169 138 / 0) 45%)',
+                'radial-gradient(120% 85% at 0% 0%, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 52%), linear-gradient(315deg, rgb(255 150 116 / 0.28), rgb(255 150 116 / 0) 45%)',
               WebkitBackdropFilter: 'blur(22px) saturate(1.5)',
               backdropFilter: 'blur(22px) saturate(1.5)',
               boxShadow:
-                'inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 -18px 40px -26px rgb(244 169 138 / 0.6), 0 50px 90px -40px rgb(0 0 0 / 0.7), 0 12px 28px -12px rgb(0 0 0 / 0.4)',
+                'inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 -18px 40px -26px rgb(255 150 116 / 0.6), 0 50px 90px -40px rgb(0 0 0 / 0.7), 0 12px 28px -12px rgb(0 0 0 / 0.4)',
             }}
           >
             <div className="absolute inset-[6%] overflow-hidden rounded-[18px] border border-white/55 shadow-[0_0_0_1px_rgb(0_0_0/0.12),0_22px_44px_-20px_rgb(0_0_0/0.6)]">

@@ -20,7 +20,7 @@ export default function HowRail() {
     <section
       className="on-dark section"
       aria-labelledby="how-title"
-      style={{ background: 'radial-gradient(60% 70% at 50% 0%, rgb(244 169 138 / 0.16), rgb(244 169 138 / 0) 70%), var(--color-bark)' }}
+      style={{ background: 'radial-gradient(60% 70% at 50% 0%, rgb(255 150 116 / 0.16), rgb(255 150 116 / 0) 70%), var(--color-bark)' }}
     >
       <div className="wrap">
         <div className="flex max-w-[780px] flex-col items-start gap-4">
@@ -41,7 +41,7 @@ export default function HowRail() {
           <ol className="relative grid gap-8 lg:grid-cols-4 lg:gap-6">
             {STEPS.map((s, i) => (
               <li key={s.title} data-rail-step className="rail-step grid grid-cols-[58px_1fr] items-start gap-4 lg:grid-cols-1 lg:justify-items-center lg:text-center">
-                <span className="rail-dot relative z-10 grid h-[58px] w-[58px] place-items-center rounded-full border border-white/70 bg-peach text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.8),inset_0_-6px_14px_-8px_rgb(208_103_63/0.6),0_14px_28px_-12px_rgb(0_0_0/0.6)]">
+                <span className="rail-dot relative z-10 grid h-[58px] w-[58px] place-items-center rounded-full border border-white/70 bg-peach text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.8),inset_0_-6px_14px_-8px_rgb(214_84_48/0.6),0_14px_28px_-12px_rgb(0_0_0/0.6)]">
                   <s.icon size={25} strokeWidth={1.9} aria-hidden />
                 </span>
                 <div className="flex flex-col gap-1 pt-1 lg:items-center">

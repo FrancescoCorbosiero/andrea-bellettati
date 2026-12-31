@@ -120,7 +120,7 @@ export function ChipGroup({
             media={on ? <Check size={15} strokeWidth={2.6} aria-hidden /> : undefined}
             className={`!m-0 !h-9 !px-3.5 !text-[14.5px] !font-[650] transition-[background-color,box-shadow,color] duration-200 ${
               on
-                ? '!bg-peach !text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_6px_14px_-8px_rgb(208_103_63/0.7)]'
+                ? '!bg-peach !text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_6px_14px_-8px_rgb(214_84_48/0.7)]'
                 : '!border-ink/15 !bg-white/70 !text-ink'
             }`}
           >
@@ -209,12 +209,12 @@ export function PetTag({ name, species }: { name: string; species: string }) {
         style={{
           backgroundColor: 'var(--color-peach)',
           backgroundImage:
-            'radial-gradient(120% 85% at 25% 15%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 55%), linear-gradient(315deg, rgb(208 103 63 / 0.35), rgb(208 103 63 / 0) 50%)',
+            'radial-gradient(120% 85% at 25% 15%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 55%), linear-gradient(315deg, rgb(214 84 48 / 0.35), rgb(214 84 48 / 0) 50%)',
           boxShadow:
-            'inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -8px 18px -10px rgb(208 103 63 / 0.7), 0 18px 34px -16px rgb(208 103 63 / 0.75)',
+            'inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -8px 18px -10px rgb(214 84 48 / 0.7), 0 18px 34px -16px rgb(214 84 48 / 0.75)',
         }}
       >
-        <span className="absolute top-[13px] h-3 w-3 rounded-full bg-cream shadow-[inset_0_1px_2px_rgb(21_25_15/0.35)]" />
+        <span className="absolute top-[13px] h-3 w-3 rounded-full bg-cream shadow-[inset_0_1px_2px_rgb(8_29_41/0.35)]" />
         <span
           className={`max-w-[96px] break-words px-1 pt-2 font-[family-name:var(--font-script)] text-[30px] leading-[0.95] ${
             empty ? 'text-ink/35' : 'text-ink'
@@ -249,7 +249,7 @@ export function StepBar({ count, step, done }: { count: number; step: number; do
           <li
             key={i}
             className={`h-1.5 rounded-full transition-colors duration-500 ${
-              done || i <= step ? 'bg-peach shadow-[0_2px_6px_-2px_rgb(208_103_63/0.7)]' : 'bg-ink/10'
+              done || i <= step ? 'bg-peach shadow-[0_2px_6px_-2px_rgb(214_84_48/0.7)]' : 'bg-ink/10'
             }`}
           />
         ))}

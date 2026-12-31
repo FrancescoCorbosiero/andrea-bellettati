@@ -41,9 +41,9 @@ const PRINCIPLES = [
 ];
 
 const SOURCES = [
-  { title: 'La scienza', sub: 'ciò che dice la letteratura', from: '-62 -34', pos: 'left-[3%] top-[5%]', bg: 'rgb(124 148 116 / 0.62)', align: 'items-start text-left pl-[16%] pt-[22%]' },
-  { title: "L'animale", sub: 'ciò che osservo in lui', from: '62 -34', pos: 'right-[3%] top-[5%]', bg: 'rgb(244 169 138 / 0.72)', align: 'items-end text-right pr-[16%] pt-[22%]' },
-  { title: 'La famiglia', sub: 'la vita di tutti i giorni', from: '0 64', pos: 'bottom-[2%] left-1/2 -translate-x-1/2', bg: 'rgb(201 169 106 / 0.66)', align: 'items-center text-center justify-end pb-[16%]' },
+  { title: 'La scienza', sub: 'ciò che dice la letteratura', from: '-62 -34', pos: 'left-[3%] top-[5%]', bg: 'rgb(90 165 200 / 0.62)', align: 'items-start text-left pl-[16%] pt-[22%]' },
+  { title: "L'animale", sub: 'ciò che osservo in lui', from: '62 -34', pos: 'right-[3%] top-[5%]', bg: 'rgb(255 150 116 / 0.72)', align: 'items-end text-right pr-[16%] pt-[22%]' },
+  { title: 'La famiglia', sub: 'la vita di tutti i giorni', from: '0 64', pos: 'bottom-[2%] left-1/2 -translate-x-1/2', bg: 'rgb(111 187 224 / 0.66)', align: 'items-center text-center justify-end pb-[16%]' },
 ];
 
 export default function ApproccioPage() {
@@ -55,7 +55,7 @@ export default function ApproccioPage() {
         aria-labelledby="a-title"
         style={{
           background:
-            'radial-gradient(50% 64% at 80% 36%, rgb(111 139 96 / 0.34), rgb(111 139 96 / 0) 72%), radial-gradient(40% 50% at 0% 100%, rgb(111 139 96 / 0.18), rgb(111 139 96 / 0) 70%), var(--color-deep)',
+            'radial-gradient(50% 64% at 80% 36%, rgb(42 134 173 / 0.34), rgb(42 134 173 / 0) 72%), radial-gradient(40% 50% at 0% 100%, rgb(42 134 173 / 0.18), rgb(42 134 173 / 0) 70%), var(--color-deep)',
         }}
       >
         <HeroPattern />
@@ -90,13 +90,13 @@ export default function ApproccioPage() {
               className="intro-photo relative aspect-square rounded-[28px] border border-white/55"
               style={{
                 ['--d' as string]: '0.25s',
-                backgroundColor: 'rgb(255 246 240 / 0.13)',
+                backgroundColor: 'rgb(240 249 255 / 0.13)',
                 backgroundImage:
-                  'radial-gradient(120% 85% at 0% 0%, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 52%), linear-gradient(315deg, rgb(244 169 138 / 0.28), rgb(244 169 138 / 0) 45%)',
+                  'radial-gradient(120% 85% at 0% 0%, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 52%), linear-gradient(315deg, rgb(255 150 116 / 0.28), rgb(255 150 116 / 0) 45%)',
                 WebkitBackdropFilter: 'blur(22px) saturate(1.5)',
                 backdropFilter: 'blur(22px) saturate(1.5)',
                 boxShadow:
-                  'inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 -18px 40px -26px rgb(244 169 138 / 0.6), 0 50px 90px -40px rgb(0 0 0 / 0.7), 0 12px 28px -12px rgb(0 0 0 / 0.4)',
+                  'inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 -18px 40px -26px rgb(255 150 116 / 0.6), 0 50px 90px -40px rgb(0 0 0 / 0.7), 0 12px 28px -12px rgb(0 0 0 / 0.4)',
               }}
             >
               <div className="absolute inset-[6%] overflow-hidden rounded-[18px] border border-white/55 shadow-[0_0_0_1px_rgb(0_0_0/0.12),0_22px_44px_-20px_rgb(0_0_0/0.6)]">
@@ -175,7 +175,7 @@ export default function ApproccioPage() {
                   <span className="mt-1 max-w-[9em] text-[13.5px] font-[600] leading-tight text-ink-soft">{s.sub}</span>
                 </div>
               ))}
-              <div data-venn-core className="absolute left-1/2 top-[52%] z-20 grid h-[27%] w-[27%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-ink text-center shadow-[inset_0_1px_0_rgb(255_255_255/0.24),0_14px_30px_-12px_rgb(208_103_63/0.7)]">
+              <div data-venn-core className="absolute left-1/2 top-[52%] z-20 grid h-[27%] w-[27%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-ink text-center shadow-[inset_0_1px_0_rgb(255_255_255/0.24),0_14px_30px_-12px_rgb(214_84_48/0.7)]">
                 <span className="font-[family-name:var(--font-script)] text-[clamp(20px,2.4vw,28px)] leading-[0.95] text-peach">
                   una
                   <br />
@@ -193,7 +193,7 @@ export default function ApproccioPage() {
         aria-labelledby="proverb-title"
         style={{
           background:
-            'radial-gradient(55% 80% at 0% 0%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 65%), radial-gradient(50% 70% at 100% 100%, rgb(208 103 63 / 0.28), rgb(208 103 63 / 0) 70%), var(--color-peach)',
+            'radial-gradient(55% 80% at 0% 0%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 65%), radial-gradient(50% 70% at 100% 100%, rgb(214 84 48 / 0.28), rgb(214 84 48 / 0) 70%), var(--color-peach)',
         }}
       >
         <div className="wrap flex flex-col items-start gap-7">

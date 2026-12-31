@@ -5,7 +5,7 @@ import Polaroid from '@/components/ui/Polaroid';
 
 const VALUES = ['Concretezza', 'Vicinanza', 'Scienza semplice', 'Rispetto'];
 
-/** L'approccio: la frase che si accende con lo scroll, sul verde notte. */
+/** L'approccio: la frase che si accende con lo scroll, sul blu notte. */
 export default function Statement() {
   return (
     <section
@@ -13,7 +13,7 @@ export default function Statement() {
       aria-labelledby="st-title"
       style={{
         background:
-          'radial-gradient(50% 70% at 92% 8%, rgb(111 139 96 / 0.3), rgb(111 139 96 / 0) 70%), radial-gradient(40% 60% at 0% 100%, rgb(244 169 138 / 0.1), rgb(244 169 138 / 0) 70%), var(--color-deep)',
+          'radial-gradient(50% 70% at 92% 8%, rgb(42 134 173 / 0.3), rgb(42 134 173 / 0) 70%), radial-gradient(40% 60% at 0% 100%, rgb(255 150 116 / 0.1), rgb(255 150 116 / 0) 70%), var(--color-deep)',
       }}
     >
       <div className="wrap">

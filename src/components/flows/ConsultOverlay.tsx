@@ -148,7 +148,7 @@ function Drawer({ open, handoff, onClose }: { open: boolean; handoff: Partial<Co
                 role="dialog"
                 aria-modal="true"
                 aria-label="Consulenza gratuita"
-                className="k-ios absolute bottom-3 right-3 top-3 flex w-[min(500px,calc(100vw-24px))] flex-col overflow-hidden rounded-[28px] border border-white/80 bg-cream/95 shadow-[0_40px_90px_-30px_rgb(21_25_15/0.6),inset_0_1px_0_rgb(255_255_255/0.9)]"
+                className="k-ios absolute bottom-3 right-3 top-3 flex w-[min(500px,calc(100vw-24px))] flex-col overflow-hidden rounded-[28px] border border-white/80 bg-cream/95 shadow-[0_40px_90px_-30px_rgb(8_29_41/0.6),inset_0_1px_0_rgb(255_255_255/0.9)]"
                 style={{ WebkitBackdropFilter: 'blur(24px) saturate(1.6)', backdropFilter: 'blur(24px) saturate(1.6)' }}
                 initial={{ x: reduced ? 0 : 60, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}

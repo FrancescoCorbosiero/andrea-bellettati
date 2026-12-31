@@ -5,14 +5,14 @@ import { eventDay, eventMonth, eventTime } from '@/lib/dates';
 import { eventHref, type EventEntry } from '@/lib/content';
 import { waLink } from '@/lib/site';
 
-/** La data in una piastrella marrone: giorno grande, mese, ora. */
+/** La data in una piastrella blu: giorno grande, mese, ora. */
 export function DateTile({ event, size = 'md' }: { event: EventEntry; size?: 'md' | 'sm' }) {
   // La data si vede anche per gli eventi già svolti: l'archivio la mostra com'era.
   const dated = (event.status === 'upcoming' || event.status === 'past') && event.date;
   return (
     <div
       aria-hidden
-      className={`flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-[20px] border border-white/15 bg-bark text-center text-cream-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.24),0_18px_36px_-16px_rgb(208_103_63/0.7)] ${
+      className={`flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-[20px] border border-white/15 bg-bark text-center text-cream-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.24),0_18px_36px_-16px_rgb(214_84_48/0.7)] ${
         size === 'md' ? 'aspect-[0.9] w-[150px] p-3.5' : 'aspect-square w-[92px] p-2'
       }`}
     >

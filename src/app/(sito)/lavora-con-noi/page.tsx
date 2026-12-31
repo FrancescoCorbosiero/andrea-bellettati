@@ -85,7 +85,7 @@ export default function LavoraConNoiPage() {
         aria-labelledby="l-title"
         style={{
           background:
-            'radial-gradient(50% 64% at 80% 36%, rgb(111 139 96 / 0.34), rgb(111 139 96 / 0) 72%), radial-gradient(40% 50% at 0% 100%, rgb(111 139 96 / 0.18), rgb(111 139 96 / 0) 70%), var(--color-deep)',
+            'radial-gradient(50% 64% at 80% 36%, rgb(42 134 173 / 0.34), rgb(42 134 173 / 0) 72%), radial-gradient(40% 50% at 0% 100%, rgb(42 134 173 / 0.18), rgb(42 134 173 / 0) 70%), var(--color-deep)',
         }}
       >
         <HeroPattern />
@@ -214,7 +214,7 @@ export default function LavoraConNoiPage() {
       {/* TRASPARENZA */}
       <section className="section-tight pb-[clamp(72px,9vw,128px)]" aria-labelledby="model-title">
         <div className="wrap-narrow">
-          <article className="slab flex flex-col items-start gap-5 bg-[#fffdf8] p-8 sm:p-12" data-reveal>
+          <article className="slab flex flex-col items-start gap-5 bg-[#f8fdff] p-8 sm:p-12" data-reveal>
             <span className="eyebrow">Trasparenza, prima di tutto</span>
             <h2 id="model-title" className="display-md" data-split>
               Il nostro modello di lavoro.

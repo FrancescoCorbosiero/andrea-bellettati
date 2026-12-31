@@ -68,7 +68,7 @@ function Chat() {
     <div
       ref={ref}
       className="flex flex-1 flex-col justify-center gap-2.5 p-7"
-      style={{ background: '#e8eee1 radial-gradient(rgb(52 64 42 / 0.12) 1.2px, transparent 1.2px) 0 0 / 16px 16px' }}
+      style={{ background: '#e3f1f8 radial-gradient(rgb(10 63 92 / 0.12) 1.2px, transparent 1.2px) 0 0 / 16px 16px' }}
     >
       <p className="mb-1.5 flex items-center gap-2.5 font-[750] text-ink">
         <span className="grid h-[38px] w-[38px] place-items-center rounded-full bg-ink text-peach">
@@ -225,7 +225,7 @@ export default function Stories() {
             <i
               key={s.id}
               className={`block h-[11px] rounded-full border transition-[width,background-color] duration-400 ${
-                i === index ? 'w-8 border-white/80 bg-peach shadow-[0_4px_10px_-4px_rgb(208_103_63/0.7)]' : 'w-[11px] border-ink/25 bg-paper'
+                i === index ? 'w-8 border-white/80 bg-peach shadow-[0_4px_10px_-4px_rgb(214_84_48/0.7)]' : 'w-[11px] border-ink/25 bg-paper'
               }`}
             />
           ))}

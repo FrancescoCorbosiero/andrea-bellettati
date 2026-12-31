@@ -38,7 +38,7 @@ I due flussi sono sempre a un tocco: header (desktop), barra in basso
 
 | Percorso | Contenuto |
 |---|---|
-| `/` | Hero marrone ("Il cibo è il primo passo.", foto di Andrea in cornice di vetro, ciotola, trama di zampine e crocchette) · le due porte ("Dimmi perché sei qui") + indice dei percorsi · Chi sono (numeri: anno nel Team, contenuti, follower) · la frase dell'approccio che si accende · come funziona (4 passi sul binario) · le vostre storie (Zoe prima/dopo, pastore australiano 6 mesi, Brownie e la giardia) · Instagram · prossimo incontro · blog (3 articoli + totale) · FAQ · CTA pesca |
+| `/` | Hero blu profondo ("Il cibo è il primo passo.", foto di Andrea in cornice di vetro, ciotola, trama di zampine e crocchette) · le due porte ("Dimmi perché sei qui") + indice dei percorsi · Chi sono (numeri: anno nel Team, contenuti, follower) · la frase dell'approccio che si accende · come funziona (4 passi sul binario) · le vostre storie (Zoe prima/dopo, pastore australiano 6 mesi, Brownie e la giardia) · Instagram · prossimo incontro · blog (3 articoli + totale) · FAQ · CTA pesca |
 | `/consulenza-gratuita` | Hero con il questionario in pagina · cosa guardiamo nella call · i tre passi nel telefono · dopo il primo incontro (monitoraggio: adattamento, appetito, feci, digestione, abitudini) · tutti i modi per scrivermi |
 | `/lavora-con-noi` | Copertina TeamNutrizione · hero · "Stiamo creando ~~una rete di venditori~~ un Team" · il metodo (01–03) · a chi è rivolto (parete dei profili che sceglie l'ambito) · flessibilità e formazione · trasparenza sul modello · il flusso "Entra nel Team" (`#unisciti`) |
 | `/consulenza` (campagne, `noindex`) | Senza menu né piè di pagina: hero animato (titolo che sale, foto di Andrea da coccolare, pillole sui bordi) con il questionario subito · le tre promesse e chi sono · cosa succede dopo · Zoe, prima e dopo · domande · chiusura con il questionario o WhatsApp · bottone fisso sul telefono |
@@ -52,9 +52,10 @@ I due flussi sono sempre a un tocco: header (desktop), barra in basso
 
 ## Brand System "Branco", materiale vetro
 
-- **Colori**: sabbia `#f1ebdf` (fondo), salvia `#6f8b60`, pesca `#f4a98a` (accento
-  e CTA), pesca scuro `#d0673f` (testo pesca su chiaro), verde notte `#1f2818`,
-  marrone `#4a3426` (hero), inchiostro `#15190f`.
+- **Colori** (palette "Cielo"): azzurro `#e6f4fb` (fondo), fasce `#a5d8ef` e
+  `#c5e5f4`, blu `#155c7a`, corallo `#ff9674` (accento e CTA), corallo scuro
+  `#b23614` (testo su chiaro), blu profondo `#0a3f5c` (hero), blu notte
+  `#06283b` (bande scure, footer), inchiostro `#081d29`.
 - **Font**: Anton (titoli grandi, numeri), Bricolage Grotesque (testo, titoli
   piccoli), Caveat (note a mano). Self-hosted.
 - **Vetro**: niente bordo d'inchiostro e ombra piena "a timbro". Ogni superficie
@@ -64,7 +65,7 @@ I due flussi sono sempre a un tocco: header (desktop), barra in basso
 - **Trama**: zampine e crocchette in filigrana dietro a tutte le hero (home,
   approccio, chi sono, lavora con noi, consulenza gratuita, le due pagine delle
   campagne, le testate di servizi, eventi e blog). Sempre con `<HeroPattern />`
-  (`components/ui`): crema sui fondi scuri, salvia sui chiari, sfumata verso il
+  (`components/ui`): bianche sui fondi scuri, blu sui chiari, sfumata verso il
   testo. Zampine dritte: vale anche qui "niente rotazioni".
 - **Niente rotazioni, sticker scontornati, nastri** (richiesta del cliente).
 

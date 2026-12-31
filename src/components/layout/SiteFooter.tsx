@@ -39,7 +39,7 @@ const COLS = [
   },
 ] as const;
 
-/** Footer verde notte: il marchio, le tre colonne, il nome gigante. */
+/** Footer blu notte: il marchio, le tre colonne, il nome gigante. */
 export default function SiteFooter() {
   const year = new Date().getFullYear();
   return (
