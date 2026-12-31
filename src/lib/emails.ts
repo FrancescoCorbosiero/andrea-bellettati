@@ -32,8 +32,8 @@ const C = {
   peach: '#f4a98a',
   peachSoft: '#fbe3d7',
   peachDeep: '#c75a32',
-  cream: '#f1ebdf',
-  line: '#e6dac6',
+  cream: '#f6f5f3',
+  line: '#e7e5e1',
   mist: '#e3ebd8',
   olive: '#2f3a26',
 };

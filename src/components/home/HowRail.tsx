@@ -18,7 +18,7 @@ const STEPS = [
 export default function HowRail() {
   return (
     <section
-      className="on-dark section"
+      className="how on-dark section"
       aria-labelledby="how-title"
       style={{ background: 'radial-gradient(60% 70% at 50% 0%, rgb(244 169 138 / 0.16), rgb(244 169 138 / 0) 70%), var(--color-bark)' }}
     >
@@ -45,7 +45,7 @@ export default function HowRail() {
                   <s.icon size={25} strokeWidth={1.9} aria-hidden />
                 </span>
                 <div className="flex flex-col gap-1 pt-1 lg:items-center">
-                  <span className="font-[family-name:var(--font-poster)] text-[20px] leading-none text-peach">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="how-n font-[family-name:var(--font-poster)] text-[20px] leading-none text-peach">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="text-[clamp(23px,2.1vw,29px)]">{s.title}</h3>
                   <p className="max-w-[22em] text-[16.5px] text-cream-ink/85">{s.body}</p>
                 </div>

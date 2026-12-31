@@ -293,3 +293,27 @@ Dall'audit del blog su telefono (390×844) e desktop (1440×900):
   telefono resta in testa. La trama di zampine c'è anche dietro alla testata
   dell'articolo (prima mancava, unica testata del sito senza), e se
   l'articolo ha una `cover` ora si vede anche in pagina, non solo nella card.
+
+## La home su telefono: proporzioni a misura di schermo
+
+Su telefono la home sembrava la versione desktop ristretta: 19 schermi da
+scorrere, titoli che non riempivano la larghezza, Andrea visibile solo dopo
+aver scorso. Francesco ha approvato la revisione blocco per blocco. Le regole:
+
+- titoli in `vw`, che riempiono la riga; foto da bordo a bordo; bottoni
+  principali larghi quanto il testo;
+- altezze in `svh`, cioè lo spazio che resta con le barre del browser (su un
+  iPhone da 390 px sono circa 664 px): ogni blocco sta in uno o due schermi;
+- meno testo nel primo schermo: etichetta, spunte, "Lavora con noi" e la frase
+  sul veterinario si vedono da 768px in su; il veterinario resta nel blocco
+  "Approccio" e nelle domande. Con un evento in programma, il suo biglietto
+  prende il posto della frase.
+
+Sta tutto in `src/app/home-telefono.css`, sotto i 768px e dentro `.home`: niente
+JavaScript in più, da tablet in su non cambia nulla. Valgono per tutto il sito
+solo il bottone "Consulenza" che sporge dalla barra in basso e il piè di pagina
+su due colonne.
+
+Il fondo sabbia `#f1ebdf` dava un tono giallino: ora è un bianco neutro
+`#f6f5f3` (fasce `#e7e5e1`). Il resto della palette non cambia: "Cielo", una
+prova in azzurro, era troppo lontana da quella che il cliente conosce.

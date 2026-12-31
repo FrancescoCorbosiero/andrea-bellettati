@@ -38,7 +38,7 @@ export default function HomePage() {
   // richiesta) resta più in basso, dove c'era.
   const open = isOpenEvent(event) && event.onSite;
   return (
-    <>
+    <div className="home">
       <HomeHero event={open ? event : undefined} />
       {open && <NextEvent event={event} />}
       <Doors articleCount={articles.filter((a) => a.status === 'published').length} />
@@ -50,8 +50,8 @@ export default function HomePage() {
       {event && !open && <NextEvent event={event} />}
       {onSite.length > 0 && <BlogGrid articles={onSite.slice(0, 3)} total={articles.filter((a) => a.status === 'published').length} />}
       <Faq />
-      <CtaBand />
+      <CtaBand photo={consulenzaPhoto} />
       <JsonLd data={faqLd} />
-    </>
+    </div>
   );
 }

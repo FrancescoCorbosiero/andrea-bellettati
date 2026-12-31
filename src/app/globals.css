@@ -2,6 +2,8 @@
 /* Konsta UI (tema iOS): liste, segmenti, chip, interruttori, barre. I suoi
    componenti vivono nelle parti "app" del sito: questionari, menu, fogli. */
 @import "konsta/react/theme.css";
+/* La home su telefono: proporzioni e componenti a misura di schermo. */
+@import "./home-telefono.css";
 
 /* =====================================================================
    Brand System "Branco" — materiale vetro
@@ -13,8 +15,8 @@
    ===================================================================== */
 @theme {
   /* ── Palette ─────────────────────────────────────────────── */
-  --color-cream: #f1ebdf;        /* fondo pagina: sabbia calda */
-  --color-sand: #e6dac6;         /* fasce chiare con più corpo */
+  --color-cream: #f6f5f3;        /* fondo pagina: bianco neutro */
+  --color-sand: #e7e5e1;         /* fasce chiare con più corpo */
   --color-paper: #ffffff;
   --color-deep: #1f2818;         /* verde notte: bande scure, footer */
   --color-sage: #6f8b60;         /* il verde delle cover */

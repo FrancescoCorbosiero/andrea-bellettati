@@ -9,15 +9,15 @@ import { IG_URL, STATS, formatNumber } from '@/lib/site';
 /** Chi sono: la persona dietro la consulenza, con i numeri. */
 export default function About() {
   return (
-    <section className="section overflow-hidden border-y border-ink/10 bg-sage-mist" aria-labelledby="about-title">
+    <section className="about section overflow-hidden border-y border-ink/10 bg-sage-mist" aria-labelledby="about-title">
       <div className="wrap grid items-center gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-        <div className="relative mx-auto w-[min(82%,430px)]">
+        <div className="about-photo relative mx-auto w-[min(82%,430px)]">
           <div data-clip className="aspect-[4/5] overflow-hidden rounded-[26px] border border-white/70 shadow-[0_0_0_7px_rgb(255_255_255/0.28),0_0_0_8px_rgb(255_255_255/0.5),var(--shadow-glass-xl)]">
-            <Image src={aboutPhoto} alt="Andrea Bellettati al mare con i suoi due cani in braccio" sizes="(min-width: 1024px) 430px, 80vw" className="h-full w-full object-cover" />
+            <Image src={aboutPhoto} alt="Andrea Bellettati al mare con i suoi due cani in braccio" sizes="(min-width: 1024px) 430px, (min-width: 768px) 80vw, 100vw" className="h-full w-full object-cover" />
           </div>
           <Polaroid src={vanPhoto} alt="Andrea con il furgone aperto e i cani, pronti a partire in montagna" caption="si parte!" sizes="220px" data-speed="0.16" className="!absolute -bottom-[9%] -right-[16%] w-1/2 !pb-10 !p-2.5" />
         </div>
-        <div className="flex flex-col items-start gap-5">
+        <div className="about-text flex flex-col items-start gap-5">
           <span className="eyebrow">Chi sono</span>
           <h2 id="about-title" className="display-lg">
             Ciao, sono <span className="script">Andrea.</span>
@@ -30,7 +30,7 @@ export default function About() {
             Dal {STATS.teamSince} collaboro con un team di professionisti per portare consapevolezza su un tema ancora
             sottovalutato. Nutrirli bene, insieme a una corretta educazione, è la forma più grande di cura.
           </p>
-          <ul className="mt-1 grid w-full grid-cols-3 gap-3.5 border-t border-ink/15 pt-6" data-reveal>
+          <ul className="about-stats mt-1 grid w-full grid-cols-3 gap-3.5 border-t border-ink/15 pt-6" data-reveal>
             {[
               { n: STATS.teamSince, from: 2000, plain: true, l: 'inizio nel team' },
               { n: STATS.posts, l: 'contenuti pubblicati' },

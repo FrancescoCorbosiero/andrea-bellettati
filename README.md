@@ -52,6 +52,7 @@ src/
     layout.tsx               # html, font, AppProvider, JSON-LD del sito
     template.tsx             # accende le animazioni di ogni pagina (si rimonta a ogni cambio pagina)
     globals.css              # ⭐ Brand System: token, vetro, bottoni, lastre, testo lungo, tema Konsta, stati delle animazioni
+    home-telefono.css        # la home sotto i 768px: proporzioni e componenti da telefono
     (sito)/                  # le pagine del sito; layout.tsx: header, footer, barra in basso
       page.tsx               # home
       consulenza-gratuita/   # pagina della consulenza con il questionario in pagina

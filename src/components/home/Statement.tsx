@@ -9,7 +9,7 @@ const VALUES = ['Concretezza', 'Vicinanza', 'Scienza semplice', 'Rispetto'];
 export default function Statement() {
   return (
     <section
-      className="on-dark relative overflow-hidden py-[clamp(84px,12vh,150px)]"
+      className="statement on-dark relative overflow-hidden py-[clamp(84px,12vh,150px)]"
       aria-labelledby="st-title"
       style={{
         background:
@@ -26,9 +26,9 @@ export default function Statement() {
           Non parto dal prodotto. Parto dall&apos;animale. Alimentazione, comportamento e stile di vita fanno parte dello stesso
           equilibrio.
         </h2>
-        <div className="mt-[clamp(44px,6vw,80px)] grid items-center gap-10 lg:ml-auto lg:max-w-[920px] lg:grid-cols-[300px_1fr]">
-          <div className="mx-auto w-[min(300px,78%)]" data-reveal>
-            <Polaroid src={bowls} alt="Quattro ciotole con carne, verdure e crocchette: una razione preparata con cura" caption="cosa c'è nella ciotola" data-speed="-0.25" />
+        <div className="statement-grid mt-[clamp(44px,6vw,80px)] grid items-center gap-10 lg:ml-auto lg:max-w-[920px] lg:grid-cols-[300px_1fr]">
+          <div className="statement-photo mx-auto w-[min(300px,78%)]" data-reveal>
+            <Polaroid src={bowls} alt="Quattro ciotole con carne, verdure e crocchette: una razione preparata con cura" sizes="(min-width: 768px) 300px, 100vw" caption="cosa c'è nella ciotola" data-speed="-0.25" />
           </div>
           <div className="flex max-w-[36em] flex-col gap-4" data-reveal>
             <p className="text-[18px] leading-relaxed text-cream-ink/85">
@@ -49,7 +49,7 @@ export default function Statement() {
                 </li>
               ))}
             </ul>
-            <div className="mt-3 flex flex-wrap gap-3">
+            <div className="statement-cta mt-3 flex flex-wrap gap-3">
               <Link className="btn btn-cream" href="/approccio">
                 Scopri il mio approccio <ArrowIcon size={15} />
               </Link>

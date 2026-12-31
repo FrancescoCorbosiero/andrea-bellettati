@@ -47,7 +47,7 @@ export default function ArticleCard({ article, headingLevel = 'h3' }: { article:
   );
 
   // Sul telefono la card è una riga (tessera a sinistra, testo a destra): più articoli a schermo.
-  const cls = 'slab slab-lift flex h-full flex-row overflow-hidden !rounded-[22px] sm:flex-col sm:!rounded-[24px]';
+  const cls = 'art slab slab-lift flex h-full flex-row overflow-hidden !rounded-[22px] sm:flex-col sm:!rounded-[24px]';
   if (!href) return <div className={`${cls} opacity-80`}>{inner}</div>;
   return article.externalUrl ? (
     <a href={href} target="_blank" rel="noopener" className={cls} data-tilt>

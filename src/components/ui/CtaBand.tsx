@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowIcon, PawIcon, WhatsAppIcon } from '@/components/icons';
@@ -17,6 +18,7 @@ export default function CtaBand({
   lead = '45 minuti insieme per analizzare alimentazione e comportamento. Al termine ricevi un piano di lavoro scritto e firmato. Senza impegno.',
   waText = 'Ciao Andrea! Vorrei informazioni sulla consulenza gratuita.',
   showTeam = true,
+  photo,
   children,
 }: {
   eyebrow?: string;
@@ -24,16 +26,23 @@ export default function CtaBand({
   lead?: string;
   waText?: string;
   showTeam?: boolean;
+  /** Solo telefono: la foto in testa, che sfuma nel pesca. */
+  photo?: StaticImageData;
   children?: ReactNode;
 }) {
   return (
     <section
-      className="relative isolate overflow-hidden border-t border-ink/10 py-[clamp(80px,11vw,140px)] [--script-line:#fff]"
+      className="cta relative isolate overflow-hidden border-t border-ink/10 py-[clamp(80px,11vw,140px)] [--script-line:#fff]"
       style={{
         background:
           'radial-gradient(55% 80% at 0% 0%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 65%), radial-gradient(50% 70% at 100% 100%, rgb(208 103 63 / 0.28), rgb(208 103 63 / 0) 70%), var(--color-peach)',
       }}
     >
+      {photo && (
+        <div className="cta-photo md:hidden" aria-hidden>
+          <Image src={photo} alt="" fill sizes="100vw" className="object-cover object-[50%_40%]" />
+        </div>
+      )}
       <div className="wrap relative z-10 grid items-center gap-10 lg:grid-cols-[1.3fr_0.7fr]">
         <div className="flex flex-col items-start gap-6">
           <span className="eyebrow">{eyebrow}</span>
@@ -41,7 +50,7 @@ export default function CtaBand({
             {title}
           </h2>
           <p className="max-w-[33em] text-[clamp(17px,1.7vw,20px)] leading-relaxed text-ink">{lead}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="cta-go flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link className="btn btn-dark btn-lg" href={CONSULENZA_HREF}>
               Compila il questionario <ArrowIcon size={16} />
             </Link>

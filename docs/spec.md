@@ -52,7 +52,7 @@ I due flussi sono sempre a un tocco: header (desktop), barra in basso
 
 ## Brand System "Branco", materiale vetro
 
-- **Colori**: sabbia `#f1ebdf` (fondo), salvia `#6f8b60`, pesca `#f4a98a` (accento
+- **Colori**: bianco neutro `#f6f5f3` (fondo), grigio caldo `#e7e5e1` (fasce), salvia `#6f8b60`, pesca `#f4a98a` (accento
   e CTA), pesca scuro `#d0673f` (testo pesca su chiaro), verde notte `#1f2818`,
   marrone `#4a3426` (hero), inchiostro `#15190f`.
 - **Font**: Anton (titoli grandi, numeri), Bricolage Grotesque (testo, titoli
