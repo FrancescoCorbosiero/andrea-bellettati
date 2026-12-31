@@ -3,8 +3,8 @@
  * `.pattern`). Il genitore deve essere `relative isolate`: la trama sta sotto
  * ai contenuti ma sopra al suo sfondo.
  *
- * - `tone`: "dark" per i fondi scuri (zampine bianche), "light" per i chiari
- *   (zampine blu).
+ * - `tone`: "dark" per i fondi scuri (zampine crema), "light" per i chiari
+ *   (zampine salvia).
  * - `fade`: "side" è un alone dal bordo destro che arriva fino ai bordi alto
  *   e basso (hero con la foto a destra, o il vuoto a destra); "halo" sta a
  *   metà altezza e si spegne prima dei bordi (testate chiare senza sfondo,

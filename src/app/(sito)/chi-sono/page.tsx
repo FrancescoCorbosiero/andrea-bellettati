@@ -67,7 +67,7 @@ export default function ChiSonoPage() {
       <section
         className="on-dark relative isolate overflow-hidden"
         aria-labelledby="cs-title"
-        style={{ background: 'radial-gradient(50% 60% at 78% 40%, rgb(255 150 116 / 0.2), rgb(255 150 116 / 0) 72%), var(--color-olive)' }}
+        style={{ background: 'radial-gradient(50% 60% at 78% 40%, rgb(244 169 138 / 0.2), rgb(244 169 138 / 0) 72%), var(--color-olive)' }}
       >
         <HeroPattern />
         <div className="wrap grid items-center gap-14 pb-20 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
@@ -118,7 +118,7 @@ export default function ChiSonoPage() {
           </div>
 
           <figure className="relative mx-auto w-[min(84vw,430px)]" data-speed="0.06">
-            <div className="intro-photo relative aspect-[4/5] overflow-hidden rounded-[26px] border border-white/55 shadow-[0_0_0_7px_rgb(255_255_255/0.14),0_0_0_8px_rgb(255_255_255/0.28),0_44px_84px_-34px_rgb(255_150_116/0.5),0_12px_28px_-12px_rgb(0_0_0/0.45)]" style={{ ['--d' as string]: '0.2s' }}>
+            <div className="intro-photo relative aspect-[4/5] overflow-hidden rounded-[26px] border border-white/55 shadow-[0_0_0_7px_rgb(255_255_255/0.14),0_0_0_8px_rgb(255_255_255/0.28),0_44px_84px_-34px_rgb(244_169_138/0.5),0_12px_28px_-12px_rgb(0_0_0/0.45)]" style={{ ['--d' as string]: '0.2s' }}>
               <Image src={portrait} alt="Andrea Bellettati, consulente in comportamento e nutrizione per cani e gatti" fill priority sizes="(min-width: 1024px) 430px, 84vw" className="object-cover" />
             </div>
             <span className="intro absolute -right-3 top-6 flex flex-col gap-1 rounded-[18px] border border-white/90 bg-white/85 px-4 py-3 text-ink shadow-[var(--shadow-glass-m)] backdrop-blur-xl sm:-right-8" style={{ ['--d' as string]: '0.7s' }}>
@@ -171,7 +171,7 @@ export default function ChiSonoPage() {
       <section
         className="on-dark section"
         aria-labelledby="path-title"
-        style={{ background: 'radial-gradient(60% 70% at 50% 0%, rgb(255 150 116 / 0.16), rgb(255 150 116 / 0) 70%), var(--color-bark)' }}
+        style={{ background: 'radial-gradient(60% 70% at 50% 0%, rgb(244 169 138 / 0.16), rgb(244 169 138 / 0) 70%), var(--color-bark)' }}
       >
         <div className="wrap">
           <SectionHead id="path-title" eyebrow="Il percorso" title="Da una passione" script="a un metodo." />
@@ -209,7 +209,7 @@ export default function ChiSonoPage() {
         eyebrow="Consulenza gratuita · 45 minuti"
         title={
           <>
-            Raccontami il <span className="script !text-white [text-shadow:0_1px_0_rgb(214_84_48/0.55),0_4px_14px_rgb(140_60_30/0.3)]">tuo animale.</span>
+            Raccontami il <span className="script !text-white [text-shadow:0_1px_0_rgb(208_103_63/0.55),0_4px_14px_rgb(140_60_30/0.3)]">tuo animale.</span>
           </>
         }
         lead="Il primo passo è gratuito e senza impegno. Nel frattempo, ci vediamo su Instagram."

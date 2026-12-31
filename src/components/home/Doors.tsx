@@ -53,7 +53,7 @@ export default function Doors({ articleCount }: { articleCount: number }) {
       aria-labelledby="doors-title"
       style={{
         background:
-          'radial-gradient(34% 46% at 22% 62%, rgb(42 134 173 / 0.22), rgb(42 134 173 / 0) 72%), radial-gradient(34% 46% at 80% 52%, rgb(255 150 116 / 0.3), rgb(255 150 116 / 0) 72%), var(--color-cream)',
+          'radial-gradient(34% 46% at 22% 62%, rgb(111 139 96 / 0.22), rgb(111 139 96 / 0) 72%), radial-gradient(34% 46% at 80% 52%, rgb(244 169 138 / 0.3), rgb(244 169 138 / 0) 72%), var(--color-cream)',
       }}
     >
       <div className="wrap">

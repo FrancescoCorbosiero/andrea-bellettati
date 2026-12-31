@@ -43,7 +43,7 @@ export default function BlogIndex({ articles, categories, featured }: { articles
         onClick={() => setCategory(value)}
         className={`h-10 shrink-0 rounded-full border px-4 text-[14.5px] font-[650] transition-[background-color,color,box-shadow] duration-200 ${
           on
-            ? 'border-white/30 bg-ink text-cream-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.24),0_10px_22px_-10px_rgb(214_84_48/0.7)]'
+            ? 'border-white/30 bg-ink text-cream-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.24),0_10px_22px_-10px_rgb(208_103_63/0.7)]'
             : 'border-white/90 bg-white/75 text-ink shadow-[var(--shadow-glass-s)] hover:bg-white'
         }`}
       >

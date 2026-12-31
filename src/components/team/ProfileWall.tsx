@@ -46,7 +46,7 @@ export default function ProfileWall() {
                   TONES[i % TONES.length]
                 } ${
                   on
-                    ? 'border-white/90 shadow-[var(--shadow-glass-s),0_0_0_3px_rgb(255_150_116/0.9),0_16px_34px_-12px_rgb(214_84_48/0.75)]'
+                    ? 'border-white/90 shadow-[var(--shadow-glass-s),0_0_0_3px_rgb(244_169_138/0.9),0_16px_34px_-12px_rgb(208_103_63/0.75)]'
                     : 'border-white/70 shadow-[var(--shadow-night-s)]'
                 }`}
                 style={{ backgroundImage: 'linear-gradient(175deg, rgb(255 255 255 / 0.36) 0%, rgb(255 255 255 / 0.08) 46%, rgb(255 255 255 / 0) 64%)' }}

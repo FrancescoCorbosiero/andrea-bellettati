@@ -31,7 +31,7 @@ export function ReadingProgress() {
   }, []);
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-[66px] z-40 h-[3px] lg:top-[72px]">
-      <span ref={bar} className="block h-full origin-left scale-x-0 bg-peach shadow-[0_0_8px_rgb(214_84_48/0.6)]" />
+      <span ref={bar} className="block h-full origin-left scale-x-0 bg-peach shadow-[0_0_8px_rgb(208_103_63/0.6)]" />
     </div>
   );
 }

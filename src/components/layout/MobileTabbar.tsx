@@ -27,7 +27,7 @@ export default function MobileTabbar() {
 
   return (
     <div className="lg:hidden">
-      {/* Sotto la capsula, una velatura azzurra leggera al posto del bianco di iOS. */}
+      {/* Sotto la capsula, una velatura sabbia leggera al posto del bianco di iOS. */}
       <Tabbar
         labels
         icons

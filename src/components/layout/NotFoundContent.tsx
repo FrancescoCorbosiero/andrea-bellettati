@@ -7,7 +7,7 @@ export default function NotFoundContent() {
   return (
     <section
       className="on-dark relative overflow-hidden py-[clamp(90px,14vw,180px)]"
-      style={{ background: 'radial-gradient(48% 62% at 76% 42%, rgb(255 150 116 / 0.3), rgb(255 150 116 / 0) 72%), var(--color-bark)' }}
+      style={{ background: 'radial-gradient(48% 62% at 76% 42%, rgb(244 169 138 / 0.3), rgb(244 169 138 / 0) 72%), var(--color-bark)' }}
     >
       <div className="wrap relative z-10 flex flex-col items-start gap-6">
         <span className="eyebrow">Errore 404</span>

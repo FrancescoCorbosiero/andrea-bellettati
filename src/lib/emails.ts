@@ -26,16 +26,16 @@ const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 const C = {
-  ink: '#081d29',
-  soft: '#28414e',
-  mute: '#3f5866',
-  peach: '#ff9674',
-  peachSoft: '#ffe3d9',
-  peachDeep: '#b23614',
-  cream: '#e6f4fb',
-  line: '#c5e5f4',
-  mist: '#d3ecf7',
-  olive: '#0a3f5c',
+  ink: '#15190f',
+  soft: '#3b4232',
+  mute: '#5d6653',
+  peach: '#f4a98a',
+  peachSoft: '#fbe3d7',
+  peachDeep: '#c75a32',
+  cream: '#f1ebdf',
+  line: '#e6dac6',
+  mist: '#e3ebd8',
+  olive: '#2f3a26',
 };
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const SIGN = "Georgia,'Times New Roman',serif";

@@ -101,7 +101,7 @@ export default function PartnerCampagna() {
       {/* Il modello, detto subito */}
       <section className="section-tight border-y border-ink/10 bg-sage-soft" aria-labelledby="model-title">
         <div className="wrap-narrow">
-          <article className="slab flex flex-col items-start gap-5 bg-[#f8fdff] p-8 sm:p-12" data-reveal>
+          <article className="slab flex flex-col items-start gap-5 bg-[#fffdf8] p-8 sm:p-12" data-reveal>
             <span className="eyebrow">Trasparenza, prima di tutto</span>
             <h2 id="model-title" className="display-md">
               Il nostro modello di lavoro.

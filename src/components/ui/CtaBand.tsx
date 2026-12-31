@@ -11,7 +11,7 @@ export default function CtaBand({
   eyebrow = 'Il primo passo è gratuito',
   title = (
     <>
-      Parliamo del tuo animale, <span className="script !text-white [text-shadow:0_1px_0_rgb(214_84_48/0.55),0_4px_14px_rgb(140_60_30/0.3)]">davvero.</span>
+      Parliamo del tuo animale, <span className="script !text-white [text-shadow:0_1px_0_rgb(208_103_63/0.55),0_4px_14px_rgb(140_60_30/0.3)]">davvero.</span>
     </>
   ),
   lead = '45 minuti insieme per analizzare alimentazione e comportamento. Al termine ricevi un piano di lavoro scritto e firmato. Senza impegno.',
@@ -31,7 +31,7 @@ export default function CtaBand({
       className="relative isolate overflow-hidden border-t border-ink/10 py-[clamp(80px,11vw,140px)] [--script-line:#fff]"
       style={{
         background:
-          'radial-gradient(55% 80% at 0% 0%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 65%), radial-gradient(50% 70% at 100% 100%, rgb(214 84 48 / 0.28), rgb(214 84 48 / 0) 70%), var(--color-peach)',
+          'radial-gradient(55% 80% at 0% 0%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 65%), radial-gradient(50% 70% at 100% 100%, rgb(208 103 63 / 0.28), rgb(208 103 63 / 0) 70%), var(--color-peach)',
       }}
     >
       <div className="wrap relative z-10 grid items-center gap-10 lg:grid-cols-[1.3fr_0.7fr]">

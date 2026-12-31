@@ -217,8 +217,8 @@ nel CSS (come `--paw` e `--tick`): nessun file in più da scaricare e nessun
 JavaScript nuovo. Zampine dritte (niente rotazioni) e una maschera che la
 spegne verso il testo.
 
-- **Due toni**: `dark` (zampine bianche, anelli corallo) sui fondi scuri, `light`
-  (zampine blu, anelli corallo scuro) sui chiari.
+- **Due toni**: `dark` (zampine crema, anelli pesca) sui fondi scuri, `light`
+  (zampine salvia, anelli pesca scuro) sui chiari.
 - **Due sfumature**: `side`, un alone dal bordo destro fino ai bordi alto e
   basso, per le hero con la foto a destra o il vuoto a destra; `halo`, a metà
   altezza e spento prima dei bordi, per le testate chiare senza sfondo (servizi,
@@ -293,17 +293,3 @@ Dall'audit del blog su telefono (390×844) e desktop (1440×900):
   telefono resta in testa. La trama di zampine c'è anche dietro alla testata
   dell'articolo (prima mancava, unica testata del sito senza), e se
   l'articolo ha una `cover` ora si vede anche in pagina, non solo nella card.
-
-## Palette "Cielo" al posto di sabbia, salvia e marrone
-
-Il fondo sabbia dava al sito un tono giallino. Tra quattro palette provate sulla
-home da telefono, Francesco ha scelto "Cielo": fondo azzurro chiarissimo, blu
-profondo al posto dei marroni e dei verdi scuri, e il pesca del logo acceso in
-corallo. Azzurro e corallo sono quasi complementari: titoli e bottoni risaltano.
-
-I nomi dei token in `globals.css` (`bark`, `sage`, `olive`…) sono rimasti quelli
-di prima: indicano il ruolo, non la tinta. Rinominarli toccherebbe quasi ogni
-file senza cambiare niente a schermo. Il corallo per i testi (`peach-deep`) è più
-scuro di quello dei bottoni: sul fondo e sulla fascia `sand` supera 4,5:1, sulla
-fascia più intensa (`sage-mist`) è 4:1 e va usato solo per testi grandi. Il logo
-non cambia. Le email (`src/lib/emails.ts`) seguono la stessa palette.

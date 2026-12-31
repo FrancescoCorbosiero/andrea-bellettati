@@ -40,7 +40,7 @@ export default function SiteHeader() {
       onFocusCapture={() => setHidden(false)}
       className={`site-header sticky top-0 z-50 border-b ${hidden ? 'is-hidden' : ''} ${
         scrolled
-          ? 'border-white/70 bg-cream/80 shadow-[0_10px_30px_-22px_rgb(6_40_59/0.55)]'
+          ? 'border-white/70 bg-cream/80 shadow-[0_10px_30px_-22px_rgb(31_40_24/0.55)]'
           : 'border-transparent bg-cream/70'
       }`}
       style={{ WebkitBackdropFilter: 'blur(20px) saturate(1.7)', backdropFilter: 'blur(20px) saturate(1.7)' }}
