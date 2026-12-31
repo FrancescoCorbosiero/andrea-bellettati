@@ -48,6 +48,7 @@ import {
   StepBar,
   inputClass,
   listClass,
+  optionalListClass,
 } from './fields';
 import { CatPortrait, DogPortrait } from './PetPortraits';
 import { useFlow, type Errors, type Variant } from './useFlow';
@@ -178,7 +179,7 @@ export default function ConsultFlow({
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title('Parlami del tuo animale.', 'Due tocchi e il nome: il resto lo vediamo insieme al telefono.')}
       <div>
-        <GroupTitle id={f.fid('species-t')}>È un cane o un gatto?</GroupTitle>
+        <GroupTitle id={f.fid('species-t')} done={!!d.species}>È un cane o un gatto?</GroupTitle>
         <ChoiceCards
           labelledBy={f.fid('species-t')}
           value={d.species}
@@ -198,7 +199,7 @@ export default function ConsultFlow({
         <PetTag name={d.petName} />
         <List strong inset className={listClass}>
           <ListInput
-            label={<FieldLabel htmlFor={f.fid('petName')}>Come si chiama?</FieldLabel>}
+            label={<FieldLabel htmlFor={f.fid('petName')} done={!!d.petName.trim()}>Come si chiama?</FieldLabel>}
             error={f.errors.petName ? <FieldError id={`${f.fid('petName')}-error`} message={f.errors.petName} /> : undefined}
             input={
               <input
@@ -213,6 +214,7 @@ export default function ConsultFlow({
                 placeholder={d.species === 'gatto' ? 'Es. Micio' : 'Es. Birba'}
                 className={inputClass}
                 onKeyDown={(e) => e.key === 'Enter' && f.next()}
+                aria-required
                 {...f.aria('petName')}
               />
             }
@@ -251,7 +253,7 @@ export default function ConsultFlow({
         <ChipGroup labelledBy={f.fid('diet-t')} options={DIETS} icons={DIET_ICONS} values={d.diet} onToggle={(v) => f.toggle('diet', v)} />
       </div>
       <div>
-        <GroupTitle id={f.fid('concerns-t')} hint="anche più di una">
+        <GroupTitle id={f.fid('concerns-t')} done={f.ready} hint="anche più di una">
           Cosa ti preoccupa
         </GroupTitle>
         <ChipGroup
@@ -266,7 +268,7 @@ export default function ConsultFlow({
           </p>
         )}
       </div>
-      <List strong inset className={listClass}>
+      <List strong inset className={optionalListClass(!!d.story.trim())}>
         <ListInput
           label={
             <FieldLabel htmlFor={f.fid('story')} optional>
@@ -301,7 +303,7 @@ export default function ConsultFlow({
       <List strong inset className={listClass}>
         <ListInput
           media={<FieldIcon icon={UserRound} />}
-          label={<FieldLabel htmlFor={f.fid('name')}>Nome e cognome</FieldLabel>}
+          label={<FieldLabel htmlFor={f.fid('name')} done={d.name.trim().length >= 2}>Nome e cognome</FieldLabel>}
           error={f.errors.name ? <FieldError id={`${f.fid('name')}-error`} message={f.errors.name} /> : undefined}
           input={
             <input
@@ -313,13 +315,14 @@ export default function ConsultFlow({
               enterKeyHint="next"
               placeholder="Es. Giulia Bianchi"
               className={inputClass}
+              aria-required
               {...f.aria('name')}
             />
           }
         />
         <ListInput
           media={<FieldIcon icon={Phone} />}
-          label={<FieldLabel htmlFor={f.fid('phone')}>Telefono</FieldLabel>}
+          label={<FieldLabel htmlFor={f.fid('phone')} done={isPhone(d.phone)}>Telefono</FieldLabel>}
           error={f.errors.phone ? <FieldError id={`${f.fid('phone')}-error`} message={f.errors.phone} /> : undefined}
           input={
             <input
@@ -333,10 +336,13 @@ export default function ConsultFlow({
               enterKeyHint="next"
               placeholder="+39 3xx xxx xxxx"
               className={inputClass}
+              aria-required
               {...f.aria('phone')}
             />
           }
         />
+      </List>
+      <List strong inset className={optionalListClass(!!d.email.trim())}>
         <ListInput
           media={<FieldIcon icon={Mail} />}
           label={
@@ -515,7 +521,7 @@ export default function ConsultFlow({
           </div>
         </div>
       ) : step < 3 ? (
-        <button type="button" className="btn btn-lg btn-block" onClick={f.next}>
+        <button type="button" className={`btn btn-lg btn-block ${f.ready ? '' : 'btn-wait'}`} onClick={f.next}>
           Continua <ArrowIcon size={16} />
         </button>
       ) : (

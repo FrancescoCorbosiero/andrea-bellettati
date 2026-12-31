@@ -344,3 +344,9 @@ disegno. Pesano poco e restano nitidi a ogni misura. Il nome sulla medaglietta �
 in Bricolage, come inciso; senza nome c'è la zampina. Le icone stanno solo dove
 dicono qualcosa (cibo, taglia, contatti): "Cosa ti preoccupa" resta di solo
 testo. Dove parla Andrea (contatti, saluto finale) c'è il suo viso.
+
+Cosa è necessario si capisce dalla forma, non da un avviso: i campi necessari
+sono pieni, con un cerchietto che diventa una spunta; i facoltativi sono solo un
+contorno e si riempiono se li usi; "Continua" si accende appena c'è il
+necessario, anche con i facoltativi vuoti. Resta premibile anche prima, perché
+così mostra cosa manca.

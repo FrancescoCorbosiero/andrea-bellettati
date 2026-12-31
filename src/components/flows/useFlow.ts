@@ -186,8 +186,12 @@ export function useFlow<D extends object, K extends string>({
       ? { 'aria-invalid': true as const, 'aria-describedby': `${fid(key)}-error` }
       : ({} as Record<string, never>);
 
+  /** Il necessario di questo passo c'è: "Continua" si accende. */
+  const ready = Object.keys(validate(step, draft)).length === 0;
+
   const flow = {
     draft,
+    ready,
     set,
     toggle,
     step,

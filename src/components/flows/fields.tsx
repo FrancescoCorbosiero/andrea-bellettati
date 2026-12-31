@@ -19,10 +19,44 @@ export const inputClass =
 /** Le liste Konsta dentro i flussi: niente margini esterni, righe più compatte. */
 export const listClass = '!my-0 !mx-0 [&_.k-list-input]:!py-0';
 
+/* Cosa serve e cosa no si capisce guardando: i campi necessari sono pieni e
+   hanno un cerchietto che diventa una spunta quando sono a posto; quelli
+   facoltativi sono solo un contorno e si riempiono se li usi. "Continua" si
+   accende appena c'è il necessario. */
+
+/** Una lista facoltativa: contorno leggero finché è vuota, piena quando la si usa. */
+export const optionalListClass = (filled: boolean) => `${listClass} flow-opt ${filled ? 'is-filled' : ''}`;
+
+/** Il cerchietto dei campi necessari: vuoto da compilare, spunta quando va bene. */
+function NeededMark({ done }: { done: boolean }) {
+  return (
+    <span
+      className={`grid h-[15px] w-[15px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-300 ${
+        done ? 'border-forest bg-forest' : 'border-peach-deep bg-white'
+      }`}
+      aria-hidden
+    >
+      <Check size={10} strokeWidth={4} className={`text-white transition-opacity duration-300 ${done ? 'opacity-100' : 'opacity-0'}`} />
+    </span>
+  );
+}
+
 /** L'etichetta di un ListInput legata al suo campo (Konsta disegna un div, che non nomina niente). */
-export function FieldLabel({ htmlFor, children, optional }: { htmlFor: string; children: ReactNode; optional?: boolean }) {
+export function FieldLabel({
+  htmlFor,
+  children,
+  optional,
+  done,
+}: {
+  htmlFor: string;
+  children: ReactNode;
+  optional?: boolean;
+  /** Solo per i campi necessari: è a posto? */
+  done?: boolean;
+}) {
   return (
     <label htmlFor={htmlFor} className="inline-flex items-center gap-1.5 text-ink">
+      {done !== undefined && <NeededMark done={done} />}
       {children}
       {optional && <span className="font-normal text-ink-mute/80">· facoltativo</span>}
     </label>
@@ -71,10 +105,11 @@ export function Signature() {
 }
 
 /** Titolo di un gruppo di scelte, con la nota facoltativa. */
-export function GroupTitle({ id, children, hint }: { id: string; children: ReactNode; hint?: string }) {
+export function GroupTitle({ id, children, hint, done }: { id: string; children: ReactNode; hint?: string; done?: boolean }) {
   return (
     <div className="mb-2 flex items-baseline justify-between gap-3 px-1">
-      <h4 id={id} className="text-[15px] font-[750] tracking-[-0.01em] text-ink">
+      <h4 id={id} className="flex items-center gap-2 text-[15px] font-[750] tracking-[-0.01em] text-ink">
+        {done !== undefined && <NeededMark done={done} />}
         {children}
       </h4>
       {hint && <span className="text-[12.5px] text-ink-mute">{hint}</span>}
@@ -105,7 +140,7 @@ export function SegmentedChoice<T extends string>({
   const current = options.find((o) => o.value === value);
   return (
     <div>
-      <Segmented strong rounded role="radiogroup" aria-labelledby={labelledBy}>
+      <Segmented strong rounded className={deselect ? `flow-opt ${value ? 'is-filled' : ''}` : undefined} role="radiogroup" aria-labelledby={labelledBy}>
         {options.map((o) => (
           <SegmentedButton
             key={o.value}
@@ -192,7 +227,7 @@ export function ChoiceCards<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div role="radiogroup" aria-labelledby={labelledBy} className="grid grid-cols-2 gap-3">
+    <div role="radiogroup" aria-required aria-labelledby={labelledBy} className="grid grid-cols-2 gap-3">
       {options.map((o) => {
         const on = value === o.value;
         return (
