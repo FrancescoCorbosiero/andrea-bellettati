@@ -2,11 +2,24 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { List, ListInput, Preloader } from 'konsta/react';
-import { ChevronLeft, Mail, Phone } from 'lucide-react';
+import { ChevronLeft, Mail, Phone, UserRound } from 'lucide-react';
 import { ArrowIcon, WhatsAppIcon } from '@/components/icons';
 import { AMBITI, EMPTY_TEAM, TEMPI, isEmail, isPhone, teamLines, teamSubject, teamWhatsAppText, type TeamDraft } from '@/lib/forms';
 import { EMAIL_PARTNER, PHONE, PHONE_DISPLAY, mailtoLink, waLink } from '@/lib/site';
-import { ChipGroup, FieldError, FieldLabel, GroupTitle, PrivacyNote, SegmentedChoice, StepBar, inputClass, listClass } from './fields';
+import {
+  ChipGroup,
+  FieldError,
+  FieldIcon,
+  FieldLabel,
+  GroupTitle,
+  PrivacyNote,
+  SegmentedChoice,
+  Signature,
+  StepBar,
+  inputClass,
+  listClass,
+  optionalListClass,
+} from './fields';
 import { useFlow, type Errors } from './useFlow';
 
 type Field = 'name' | 'email' | 'phone' | 'occupation' | 'inSector' | 'ambito' | 'why' | 'time';
@@ -80,7 +93,7 @@ export default function TeamFlow() {
     ) : null;
 
   const title = (text: ReactNode, sub?: ReactNode) => (
-    <div className="mb-5 px-1">
+    <div className="px-1">
       <h3 ref={titleRef} tabIndex={-1} className="text-[27px] leading-[1.05] tracking-[-0.025em] text-ink outline-none">
         {text}
       </h3>
@@ -111,28 +124,31 @@ export default function TeamFlow() {
   );
 
   const stepWho = (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title('Chi sei?', 'Tre righe e ci conosciamo. Ti ricontatto io, personalmente.')}
       <List strong inset className={listClass}>
         <ListInput
-          label={<FieldLabel htmlFor={f.fid('name')}>Nome e cognome</FieldLabel>}
+          media={<FieldIcon icon={UserRound} />}
+          label={<FieldLabel htmlFor={f.fid('name')} done={d.name.trim().length >= 2}>Nome e cognome</FieldLabel>}
           error={err('name')}
           input={
-            <input id={f.fid('name')} data-field="name" value={d.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" placeholder="Es. Marco Rossi" className={inputClass} {...f.aria('name')} />
+            <input id={f.fid('name')} data-field="name" value={d.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" placeholder="Es. Marco Rossi" className={inputClass} aria-required {...f.aria('name')} />
           }
         />
         <ListInput
-          label={<FieldLabel htmlFor={f.fid('email')}>Email</FieldLabel>}
+          media={<FieldIcon icon={Mail} />}
+          label={<FieldLabel htmlFor={f.fid('email')} done={isEmail(d.email)}>Email</FieldLabel>}
           error={err('email')}
           input={
-            <input id={f.fid('email')} data-field="email" type="email" inputMode="email" value={d.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" placeholder="nome@esempio.it" className={inputClass} {...f.aria('email')} />
+            <input id={f.fid('email')} data-field="email" type="email" inputMode="email" value={d.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" placeholder="nome@esempio.it" className={inputClass} aria-required {...f.aria('email')} />
           }
         />
         <ListInput
-          label={<FieldLabel htmlFor={f.fid('phone')}>Telefono</FieldLabel>}
+          media={<FieldIcon icon={Phone} />}
+          label={<FieldLabel htmlFor={f.fid('phone')} done={isPhone(d.phone)}>Telefono</FieldLabel>}
           error={err('phone')}
           input={
-            <input id={f.fid('phone')} data-field="phone" type="tel" inputMode="tel" value={d.phone} onChange={(e) => set('phone', e.target.value)} autoComplete="tel" placeholder="+39 3xx xxx xxxx" className={inputClass} {...f.aria('phone')} />
+            <input id={f.fid('phone')} data-field="phone" type="tel" inputMode="tel" value={d.phone} onChange={(e) => set('phone', e.target.value)} autoComplete="tel" placeholder="+39 3xx xxx xxxx" className={inputClass} aria-required {...f.aria('phone')} />
           }
         />
       </List>
@@ -140,19 +156,19 @@ export default function TeamFlow() {
   );
 
   const stepPath = (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title('Il tuo percorso.', 'Non serve un curriculum: mi basta capire da dove parti.')}
       <List strong inset className={listClass}>
         <ListInput
-          label={<FieldLabel htmlFor={f.fid('occupation')}>Di cosa ti occupi oggi?</FieldLabel>}
+          label={<FieldLabel htmlFor={f.fid('occupation')} done={d.occupation.trim().length >= 2}>Di cosa ti occupi oggi?</FieldLabel>}
           error={err('occupation')}
           input={
-            <input id={f.fid('occupation')} data-field="occupation" value={d.occupation} onChange={(e) => set('occupation', e.target.value)} placeholder="Es. educatrice cinofila, impiegato, studentessa…" className={inputClass} {...f.aria('occupation')} />
+            <input id={f.fid('occupation')} data-field="occupation" value={d.occupation} onChange={(e) => set('occupation', e.target.value)} placeholder="Es. educatrice cinofila, impiegato, studentessa…" className={inputClass} aria-required {...f.aria('occupation')} />
           }
         />
       </List>
       <div>
-        <GroupTitle id={f.fid('sector-t')}>Lavori già nel settore animale?</GroupTitle>
+        <GroupTitle id={f.fid('sector-t')} done={!!d.inSector}>Lavori già nel settore animale?</GroupTitle>
         <SegmentedChoice
           labelledBy={f.fid('sector-t')}
           options={[
@@ -166,7 +182,7 @@ export default function TeamFlow() {
         {groupErr('inSector')}
       </div>
       <div>
-        <GroupTitle id={f.fid('ambito-t')}>Qual è il tuo ambito?</GroupTitle>
+        <GroupTitle id={f.fid('ambito-t')} done={!!d.ambito}>Qual è il tuo ambito?</GroupTitle>
         <ChipGroup single labelledBy={f.fid('ambito-t')} options={AMBITI} values={d.ambito ? [d.ambito] : []} onToggle={(v) => set('ambito', d.ambito === v ? '' : v)} />
         {groupErr('ambito')}
       </div>
@@ -174,23 +190,23 @@ export default function TeamFlow() {
   );
 
   const stepProject = (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title('Il progetto.', 'Due righe sincere valgono più di una lettera di presentazione.')}
       <List strong inset className={listClass}>
         <ListInput
-          label={<FieldLabel htmlFor={f.fid('why')}>Perché ti interessa?</FieldLabel>}
+          label={<FieldLabel htmlFor={f.fid('why')} done={d.why.trim().length >= 5}>Perché ti interessa?</FieldLabel>}
           error={err('why')}
           input={
-            <textarea id={f.fid('why')} data-field="why" rows={4} value={d.why} onChange={(e) => set('why', e.target.value)} maxLength={2500} placeholder="Cosa ti attira, cosa ti piacerebbe costruire…" className={`${inputClass} h-auto resize-none py-2`} {...f.aria('why')} />
+            <textarea id={f.fid('why')} data-field="why" rows={4} value={d.why} onChange={(e) => set('why', e.target.value)} maxLength={2500} placeholder="Cosa ti attira, cosa ti piacerebbe costruire…" className={`${inputClass} h-auto resize-none py-2`} aria-required {...f.aria('why')} />
           }
         />
       </List>
       <div>
-        <GroupTitle id={f.fid('time-t')}>Quanto tempo vorresti dedicare?</GroupTitle>
+        <GroupTitle id={f.fid('time-t')} done={!!d.time}>Quanto tempo vorresti dedicare?</GroupTitle>
         <ChipGroup single labelledBy={f.fid('time-t')} options={TEMPI} values={d.time ? [d.time] : []} onToggle={(v) => set('time', d.time === v ? '' : v)} />
         {groupErr('time')}
       </div>
-      <List strong inset className={listClass}>
+      <List strong inset className={optionalListClass(!!d.social.trim())}>
         <ListInput
           label={
             <FieldLabel htmlFor={f.fid('social')} optional>
@@ -260,7 +276,7 @@ export default function TeamFlow() {
         Grazie, {d.name.trim().split(' ')[0] || 'davvero'}. Ti ricontatto io per un primo confronto, senza impegno: ti racconto
         come funziona il Team e capiamo insieme se fa per te.
       </p>
-      <p className="font-[family-name:var(--font-script)] text-[26px] text-peach-deep">— Andrea</p>
+      <Signature />
     </div>
   );
 
@@ -277,7 +293,7 @@ export default function TeamFlow() {
             <WhatsAppIcon size={16} /> Scrivimi anche su WhatsApp
           </a>
         ) : step < 3 ? (
-          <button type="button" className="btn btn-lg btn-block" onClick={f.next}>
+          <button type="button" className={`btn btn-lg btn-block ${f.ready ? '' : 'btn-wait'}`} onClick={f.next}>
             Continua <ArrowIcon size={16} />
           </button>
         ) : (

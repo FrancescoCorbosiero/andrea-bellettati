@@ -335,3 +335,18 @@ per saltare il controllo. Il limite per IP continua a fidarsi di
 `CF-Connecting-IP`, che si può falsificare solo arrivando al server senza passare
 da Cloudflare: il firewall del server deve quindi accettare solo gli indirizzi di
 Cloudflare.
+
+## Questionari: ritratti disegnati e niente corsivo
+
+Cane e gatto sono due disegni SVG nei colori del brand (`PetPortraits.tsx`): del
+gatto non abbiamo una foto nostra, e una foto sola avrebbe stonato accanto a un
+disegno. Pesano poco e restano nitidi a ogni misura. Il nome sulla medaglietta è
+in Bricolage, come inciso; senza nome c'è la zampina. Le icone stanno solo dove
+dicono qualcosa (cibo, taglia, contatti): "Cosa ti preoccupa" resta di solo
+testo. Dove parla Andrea (contatti, saluto finale) c'è il suo viso.
+
+Cosa è necessario si capisce dalla forma, non da un avviso: i campi necessari
+sono pieni, con un cerchietto che diventa una spunta; i facoltativi sono solo un
+contorno e si riempiono se li usi; "Continua" si accende appena c'è il
+necessario, anche con i facoltativi vuoti. Resta premibile anche prima, perché
+così mostra cosa manca.

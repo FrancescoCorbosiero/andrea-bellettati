@@ -775,6 +775,12 @@ h2 .script::after {
    Konsta: le parti "app" nei colori del sito
    ===================================================================== */
 .k-ios .k-segmented-strong-button-active { font-weight: 650; }
+/* Questionari: il facoltativo è un contorno leggero, si riempie se lo usi. */
+.k-ios .flow-opt { transition: background-color 0.3s, box-shadow 0.3s; }
+.k-ios .flow-opt:not(.is-filled, :focus-within) { background-color: transparent; box-shadow: inset 0 0 0 1px rgb(21 25 15 / 0.16); }
+/* "Continua" finché manca qualcosa: spento ma premibile (mostra cosa manca). */
+.k-ios .btn-wait { --g-bg: var(--color-peach-soft); --g-depth: rgb(208 103 63 / 0.14); --g-glow: rgb(208 103 63 / 0.2); --g-fg: var(--color-ink-soft); }
+.k-ios .btn-lg { transition: background-color 0.35s, box-shadow 0.35s, transform 0.2s; }
 /* Il foglio dal basso e il pannello laterale dei questionari. */
 .flow-sheet {
   background: var(--color-cream) !important;

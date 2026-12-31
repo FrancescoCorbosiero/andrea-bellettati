@@ -2,8 +2,21 @@
 
 import type { ReactNode } from 'react';
 import { List, ListInput, ListItem, Preloader, Toggle } from 'konsta/react';
-import { Cat, ChevronLeft, Dog, Mail, Phone, RotateCcw, X } from 'lucide-react';
-import { ArrowIcon, WhatsAppIcon } from '@/components/icons';
+import {
+  Beef,
+  Bone,
+  ChevronLeft,
+  CookingPot,
+  Mail,
+  Phone,
+  RotateCcw,
+  Salad,
+  Soup,
+  UserRound,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
+import { ArrowIcon, PawIcon, WhatsAppIcon } from '@/components/icons';
 import {
   AGES,
   CALL_TIMES,
@@ -17,14 +30,46 @@ import {
   isEmail,
   isPhone,
   type ConsultDraft,
+  type Size,
 } from '@/lib/forms';
 import { EMAIL_CONSULENZE, PHONE, PHONE_DISPLAY, mailtoLink, waLink } from '@/lib/site';
-import { ChipGroup, ChoiceCards, FieldError, FieldLabel, GroupTitle, PetTag, PrivacyNote, SegmentedChoice, StepBar, inputClass, listClass } from './fields';
+import {
+  AndreaFace,
+  ChipGroup,
+  ChoiceCards,
+  FieldError,
+  FieldIcon,
+  FieldLabel,
+  GroupTitle,
+  PetTag,
+  PrivacyNote,
+  SegmentedChoice,
+  Signature,
+  StepBar,
+  inputClass,
+  listClass,
+  optionalListClass,
+} from './fields';
+import { CatPortrait, DogPortrait } from './PetPortraits';
 import { useFlow, type Errors, type Variant } from './useFlow';
 
 type Field = 'species' | 'petName' | 'concerns' | 'name' | 'phone' | 'email';
 
 const STEP_TITLES = ['Il tuo animale', 'La ciotola', 'I tuoi contatti', 'Riepilogo'] as const;
+
+/* Le icone delle scelte: solo dove dicono qualcosa (il cibo, la taglia). */
+const DIET_ICONS: Record<(typeof DIETS)[number], LucideIcon> = {
+  Crocchette: Bone,
+  Umido: Soup,
+  Casalinga: CookingPot,
+  'Crudo (BARF)': Beef,
+  'Un po’ di tutto': Salad,
+};
+const SIZE_ICONS: Record<Size, ReactNode> = {
+  piccola: <PawIcon size={12} className="text-sage" />,
+  media: <PawIcon size={16} className="text-sage" />,
+  grande: <PawIcon size={20} className="text-sage" />,
+};
 
 function validate(step: number, d: ConsultDraft): Errors<Field> {
   const e: Errors<Field> = {};
@@ -122,7 +167,7 @@ export default function ConsultFlow({
 
   /* ── corpo: un passo alla volta ─────────────────────────────────── */
   const title = (text: ReactNode, sub?: ReactNode) => (
-    <div className="mb-5 px-1">
+    <div className="px-1">
       <h3 ref={titleRef} tabIndex={-1} className="text-[27px] leading-[1.05] tracking-[-0.025em] text-ink outline-none">
         {text}
       </h3>
@@ -131,17 +176,17 @@ export default function ConsultFlow({
   );
 
   const stepPet = (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title('Parlami del tuo animale.', 'Due tocchi e il nome: il resto lo vediamo insieme al telefono.')}
       <div>
-        <GroupTitle id={f.fid('species-t')}>È un cane o un gatto?</GroupTitle>
+        <GroupTitle id={f.fid('species-t')} done={!!d.species}>È un cane o un gatto?</GroupTitle>
         <ChoiceCards
           labelledBy={f.fid('species-t')}
           value={d.species}
           onChange={(v) => f.set('species', v)}
           options={[
-            { value: 'cane', label: 'Cane', icon: <Dog size={30} strokeWidth={1.7} aria-hidden /> },
-            { value: 'gatto', label: 'Gatto', icon: <Cat size={30} strokeWidth={1.7} aria-hidden /> },
+            { value: 'cane', label: 'Cane', art: <DogPortrait className="block w-full" /> },
+            { value: 'gatto', label: 'Gatto', art: <CatPortrait className="block w-full" /> },
           ]}
         />
         {f.errors.species && (
@@ -150,11 +195,11 @@ export default function ConsultFlow({
           </p>
         )}
       </div>
-      <div className="grid items-center gap-4 sm:grid-cols-[auto_1fr]">
-        <PetTag name={d.petName} species={d.species} />
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+        <PetTag name={d.petName} />
         <List strong inset className={listClass}>
           <ListInput
-            label={<FieldLabel htmlFor={f.fid('petName')}>Come si chiama?</FieldLabel>}
+            label={<FieldLabel htmlFor={f.fid('petName')} done={!!d.petName.trim()}>Come si chiama?</FieldLabel>}
             error={f.errors.petName ? <FieldError id={`${f.fid('petName')}-error`} message={f.errors.petName} /> : undefined}
             input={
               <input
@@ -169,6 +214,7 @@ export default function ConsultFlow({
                 placeholder={d.species === 'gatto' ? 'Es. Micio' : 'Es. Birba'}
                 className={inputClass}
                 onKeyDown={(e) => e.key === 'Enter' && f.next()}
+                aria-required
                 {...f.aria('petName')}
               />
             }
@@ -186,14 +232,14 @@ export default function ConsultFlow({
           <GroupTitle id={f.fid('size-t')} hint="facoltativo">
             Di che taglia?
           </GroupTitle>
-          <SegmentedChoice labelledBy={f.fid('size-t')} options={SIZES} value={d.size} onChange={(v) => f.set('size', v)} />
+          <SegmentedChoice labelledBy={f.fid('size-t')} options={SIZES} icons={SIZE_ICONS} value={d.size} onChange={(v) => f.set('size', v)} />
         </div>
       )}
     </div>
   );
 
   const stepBowl = (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {title(
         <>
           Cosa c’è nella ciotola di <span className="text-peach-deep">{pet}</span>?
@@ -204,10 +250,10 @@ export default function ConsultFlow({
         <GroupTitle id={f.fid('diet-t')} hint="anche più di una">
           Cosa mangia oggi
         </GroupTitle>
-        <ChipGroup labelledBy={f.fid('diet-t')} options={DIETS} values={d.diet} onToggle={(v) => f.toggle('diet', v)} />
+        <ChipGroup labelledBy={f.fid('diet-t')} options={DIETS} icons={DIET_ICONS} values={d.diet} onToggle={(v) => f.toggle('diet', v)} />
       </div>
       <div>
-        <GroupTitle id={f.fid('concerns-t')} hint="anche più di una">
+        <GroupTitle id={f.fid('concerns-t')} done={f.ready} hint="anche più di una">
           Cosa ti preoccupa
         </GroupTitle>
         <ChipGroup
@@ -222,7 +268,7 @@ export default function ConsultFlow({
           </p>
         )}
       </div>
-      <List strong inset className={listClass}>
+      <List strong inset className={optionalListClass(!!d.story.trim())}>
         <ListInput
           label={
             <FieldLabel htmlFor={f.fid('story')} optional>
@@ -246,11 +292,18 @@ export default function ConsultFlow({
   );
 
   const stepContact = (
-    <div className="grid gap-6">
-      {title('Come ti ricontatto?', 'Ti chiamo io, per fissare i 45 minuti quando ti è comodo.')}
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+      {title(
+        'Come ti ricontatto?',
+        <span className="flex items-center gap-3">
+          <AndreaFace size={52} />
+          <span>Ti chiamo io, per fissare i 45 minuti quando ti è comodo.</span>
+        </span>,
+      )}
       <List strong inset className={listClass}>
         <ListInput
-          label={<FieldLabel htmlFor={f.fid('name')}>Nome e cognome</FieldLabel>}
+          media={<FieldIcon icon={UserRound} />}
+          label={<FieldLabel htmlFor={f.fid('name')} done={d.name.trim().length >= 2}>Nome e cognome</FieldLabel>}
           error={f.errors.name ? <FieldError id={`${f.fid('name')}-error`} message={f.errors.name} /> : undefined}
           input={
             <input
@@ -262,12 +315,14 @@ export default function ConsultFlow({
               enterKeyHint="next"
               placeholder="Es. Giulia Bianchi"
               className={inputClass}
+              aria-required
               {...f.aria('name')}
             />
           }
         />
         <ListInput
-          label={<FieldLabel htmlFor={f.fid('phone')}>Telefono</FieldLabel>}
+          media={<FieldIcon icon={Phone} />}
+          label={<FieldLabel htmlFor={f.fid('phone')} done={isPhone(d.phone)}>Telefono</FieldLabel>}
           error={f.errors.phone ? <FieldError id={`${f.fid('phone')}-error`} message={f.errors.phone} /> : undefined}
           input={
             <input
@@ -281,11 +336,15 @@ export default function ConsultFlow({
               enterKeyHint="next"
               placeholder="+39 3xx xxx xxxx"
               className={inputClass}
+              aria-required
               {...f.aria('phone')}
             />
           }
         />
+      </List>
+      <List strong inset className={optionalListClass(!!d.email.trim())}>
         <ListInput
+          media={<FieldIcon icon={Mail} />}
           label={
             <FieldLabel htmlFor={f.fid('email')} optional>
               Email
@@ -319,11 +378,8 @@ export default function ConsultFlow({
       <List strong inset className={listClass}>
         <ListItem
           label
-          title={
-            <span className="inline-flex items-center gap-2">
-              <WhatsAppIcon size={17} className="text-[#1fa855]" /> Va bene anche un messaggio WhatsApp
-            </span>
-          }
+          media={<WhatsAppIcon size={21} className="text-[#1fa855]" />}
+          title={<span className="block text-[15.5px] leading-snug">Va bene anche un messaggio WhatsApp</span>}
           after={
             <Toggle
               checked={d.whatsappOk}
@@ -347,9 +403,9 @@ export default function ConsultFlow({
       )}
       <div className="slab overflow-hidden !rounded-[26px]">
         <div className="flex items-center gap-4 border-b border-ink/10 bg-peach-soft/60 px-5 py-4">
-          <div className="scale-[0.62] -m-6 shrink-0">
-            <PetTag name={d.petName} species={d.species} />
-          </div>
+          <span className="flex h-16 w-16 shrink-0 items-end justify-center overflow-hidden rounded-full border-2 border-white bg-sage-mist shadow-[var(--shadow-glass-s)]">
+            {d.species === 'gatto' ? <CatPortrait className="block w-[58px]" /> : <DogPortrait className="block w-[58px]" />}
+          </span>
           <div className="min-w-0">
             <p className="text-[19px] font-[800] leading-tight tracking-[-0.02em] text-ink">{d.petName.trim() || '—'}</p>
             <p className="text-[14px] text-ink-mute">
@@ -424,7 +480,7 @@ export default function ConsultFlow({
           ? 'Premi invio su WhatsApp e il messaggio arriva ad Andrea. Ti risponde personalmente.'
           : `Ti richiamo io${when ? ` di ${when}` : ''} al ${d.phone.trim() || 'numero che mi hai lasciato'}, di solito entro 24–48 ore. Nel frattempo pensa a ${pet}: com'è una sua giornata tipo?`}
       </p>
-      <p className="font-[family-name:var(--font-script)] text-[26px] text-peach-deep">— Andrea</p>
+      <Signature />
     </div>
   );
 
@@ -465,7 +521,7 @@ export default function ConsultFlow({
           </div>
         </div>
       ) : step < 3 ? (
-        <button type="button" className="btn btn-lg btn-block" onClick={f.next}>
+        <button type="button" className={`btn btn-lg btn-block ${f.ready ? '' : 'btn-wait'}`} onClick={f.next}>
           Continua <ArrowIcon size={16} />
         </button>
       ) : (
