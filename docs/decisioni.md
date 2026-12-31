@@ -317,3 +317,21 @@ su due colonne.
 Il fondo sabbia `#f1ebdf` dava un tono giallino: ora è un bianco neutro
 `#f6f5f3` (fasce `#e7e5e1`). Il resto della palette non cambia: "Cielo", una
 prova in azzurro, era troppo lontana da quella che il cliente conosce.
+
+## Anteprime social: generate al build, la foto vince
+
+Blog, articoli ed eventi non avevano un'immagine quando il link girava su
+WhatsApp o Facebook. Ora la disegna `src/lib/og.tsx` (`ImageResponse` di Next),
+una per pagina e tutte al build: titolo in Anton, foto di Andrea nella cornice
+di vetro, marrone per il blog e verde notte per gli eventi. Un articolo nuovo ha
+la sua senza fare niente; se ha una `cover`, si usa quella. Lo stato dell'evento
+non c'è, perché cambia da solo e l'immagine no. I font in `src/fonts/og` sono gli
+stessi del sito convertiti in TTF: `ImageResponse` non legge i WOFF2.
+
+## Antispam: il tempo di compilazione è obbligatorio
+
+`/api/richiesta` rifiuta le richieste senza `elapsedMs`: prima bastava ometterlo
+per saltare il controllo. Il limite per IP continua a fidarsi di
+`CF-Connecting-IP`, che si può falsificare solo arrivando al server senza passare
+da Cloudflare: il firewall del server deve quindi accettare solo gli indirizzi di
+Cloudflare.

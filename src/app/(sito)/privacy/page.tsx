@@ -161,8 +161,8 @@ export default function PrivacyPage() {
             questo non ti chiede di accettare niente.
           </p>
           <p>
-            Usa solo la memoria della scheda del browser (sessionStorage), che resta sul tuo dispositivo, non arriva a nessun
-            altro e si svuota da sola quando chiudi la scheda:
+            Usa solo la memoria del tuo browser, che resta sul tuo dispositivo. La maggior parte si svuota da sola quando chiudi
+            la scheda (sessionStorage):
           </p>
           <ul>
             <li>
@@ -172,6 +172,15 @@ export default function PrivacyPage() {
             <li>
               <strong>la pagina da cui sei entrato e la campagna</strong> (<code>ab:arrivo</code>): mi arriva solo se invii un
               questionario, come descritto sopra.
+            </li>
+          </ul>
+          <p>
+            Una cosa sola resta anche dopo (localStorage), finché non la cancelli tu:
+          </p>
+          <ul>
+            <li>
+              <strong>le spunte delle liste negli articoli</strong> (<code>checklist:…</code>), come la valigia del cane: così
+              puoi completarle in più volte. Non contengono dati su di te e non arrivano né a me né ad altri.
             </li>
           </ul>
           <p>

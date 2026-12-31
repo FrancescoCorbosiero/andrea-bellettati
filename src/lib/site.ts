@@ -72,7 +72,7 @@ export const LEGAL: { titolare: string; email: string; partitaIva: string; indir
   // Dal .env (NEXT_PUBLIC_PARTITA_IVA), entra al build: vedi .env.example.
   partitaIva: (process.env.NEXT_PUBLIC_PARTITA_IVA ?? '').trim(),
   indirizzo: '',
-  aggiornata: '6 novembre 2026',
+  aggiornata: '31 dicembre 2026',
 };
 
 export const PRIVACY_HREF = '/privacy';
