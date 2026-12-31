@@ -31,7 +31,7 @@ function Compare() {
         Dopo un mese
       </span>
       <span aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-[3px] -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgb(255_255_255/0.4),0_0_18px_rgb(0_0_0/0.35)]" style={{ left: 'var(--x)' }}>
-        <b className="absolute left-1/2 top-1/2 grid h-[54px] w-[54px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/75 bg-peach/90 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_10px_24px_-8px_rgb(0_0_0/0.55)] backdrop-blur-md">
+        <b className="absolute left-1/2 top-1/2 grid max-md:top-[28%] h-[54px] w-[54px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/75 bg-peach/90 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_10px_24px_-8px_rgb(0_0_0/0.55)] backdrop-blur-md">
           <MoveHorizontal size={22} aria-hidden />
         </b>
       </span>
@@ -67,7 +67,7 @@ function Chat() {
   return (
     <div
       ref={ref}
-      className="flex flex-1 flex-col justify-center gap-2.5 p-7"
+      className="story-chat flex flex-1 flex-col justify-center gap-2.5 p-7"
       style={{ background: '#e8eee1 radial-gradient(rgb(52 64 42 / 0.12) 1.2px, transparent 1.2px) 0 0 / 16px 16px' }}
     >
       <p className="mb-1.5 flex items-center gap-2.5 font-[750] text-ink">
@@ -109,7 +109,7 @@ const STORIES: Story[] = [
     media: (
       <div className="relative min-h-[300px] flex-1 overflow-hidden">
         <Image src={skin} alt="Un pastore australiano su un prato dopo sei mesi di percorso" fill sizes="(min-width: 820px) 480px, 86vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-soft)] group-hover:scale-105" />
-        <span className="absolute bottom-4 left-4 flex items-baseline gap-1.5 rounded-[18px] border border-white/90 bg-white/75 px-4 pb-2.5 pt-2 font-[750] shadow-[var(--shadow-glass-s)] backdrop-blur-md">
+        <span className="absolute left-4 flex items-baseline max-md:top-4 md:bottom-4 gap-1.5 rounded-[18px] border border-white/90 bg-white/75 px-4 pb-2.5 pt-2 font-[750] shadow-[var(--shadow-glass-s)] backdrop-blur-md">
           <b className="font-[family-name:var(--font-poster)] text-[46px] font-normal leading-[0.85] text-peach-deep">6</b> mesi
         </span>
       </div>
@@ -166,8 +166,8 @@ export default function Stories() {
   };
 
   return (
-    <section id="storie" className="relative scroll-mt-16 overflow-hidden border-y border-ink/10 bg-sand py-[clamp(70px,9vw,120px)]" aria-labelledby="stories-title">
-      <div className="wrap mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+    <section id="storie" className="stories relative scroll-mt-16 overflow-hidden border-y border-ink/10 bg-sand py-[clamp(70px,9vw,120px)]" aria-labelledby="stories-title">
+      <div className="stories-head wrap mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div className="flex max-w-[660px] flex-col items-start gap-4">
           <span className="eyebrow">Le vostre storie</span>
           <h2 id="stories-title" className="display-lg" data-split>
@@ -177,7 +177,7 @@ export default function Stories() {
             Per ogni storia ti dico quanto è durato il percorso e da dove si partiva: sono esperienze individuali, non promesse.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 max-md:hidden">
           <span className="min-w-14 font-[family-name:var(--font-poster)] text-[24px] tabular-nums" aria-live="polite">
             {index + 1} / {STORIES.length}
           </span>
@@ -197,9 +197,9 @@ export default function Stories() {
         className="flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-[max(22px,calc((100vw-1200px)/2+22px))] pb-7 pt-1.5 [scroll-padding-inline:max(22px,calc((100vw-1200px)/2+22px))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {STORIES.map((s) => (
-          <article key={s.id} className="slab group grid w-[min(1000px,86vw)] flex-none snap-start overflow-hidden md:grid-cols-[0.95fr_1.05fr]" aria-labelledby={`sv-${s.id}`}>
-            <div className="flex min-h-[300px] border-b border-ink/10 bg-deep md:min-h-[460px] md:border-b-0 md:border-r">{s.media}</div>
-            <div className="flex flex-col items-start justify-center gap-3.5 p-[clamp(24px,3.6vw,46px)]">
+          <article key={s.id} className="story slab group grid w-[min(1000px,86vw)] flex-none snap-start overflow-hidden md:grid-cols-[0.95fr_1.05fr]" aria-labelledby={`sv-${s.id}`}>
+            <div className="story-media flex min-h-[300px] border-b border-ink/10 bg-deep md:min-h-[460px] md:border-b-0 md:border-r">{s.media}</div>
+            <div className="story-body flex flex-col items-start justify-center gap-3.5 p-[clamp(24px,3.6vw,46px)]">
               <span className={`pill ${s.id === 'brownie' ? '' : 'pill-peach'}`}>{s.pill}</span>
               <h3 id={`sv-${s.id}`} className="text-[clamp(30px,3.2vw,44px)]">
                 {s.title}

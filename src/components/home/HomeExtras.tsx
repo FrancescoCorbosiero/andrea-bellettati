@@ -38,7 +38,7 @@ export function InstagramRow() {
         </a>
       </div>
       <div
-        className="flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-[max(22px,calc((100vw-1200px)/2+22px))] pb-5 pt-1.5 [scrollbar-width:none] lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-6 lg:overflow-visible lg:px-[22px] [&::-webkit-scrollbar]:hidden"
+        className="ig-row flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-[max(22px,calc((100vw-1200px)/2+22px))] pb-5 pt-1.5 [scrollbar-width:none] lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-6 lg:overflow-visible lg:px-[22px] [&::-webkit-scrollbar]:hidden"
         data-reveal="stagger"
       >
         {IG_TILES.map((t, i) => (
@@ -49,7 +49,7 @@ export function InstagramRow() {
             rel="noopener"
             className="group relative aspect-square w-[min(44vw,220px)] flex-none snap-start overflow-hidden rounded-[14px] border border-white/70 shadow-[var(--shadow-glass-s)] transition-[transform,box-shadow] duration-400 hover:-translate-y-[3px] hover:shadow-[var(--shadow-glass-m)] lg:w-auto"
           >
-            <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 190px, 44vw" className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-105" />
+            <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 190px, 58vw" className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-105" />
             <span className="absolute inset-x-2.5 bottom-2.5 flex translate-y-2 items-center justify-center gap-1.5 rounded-full border border-white/60 bg-white/65 px-2.5 py-2 text-[12.5px] font-[700] text-ink opacity-0 backdrop-blur-md transition-[opacity,translate] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
               <InstagramIcon size={15} /> Apri su Instagram
             </span>
@@ -77,7 +77,7 @@ export function NextEvent({ event }: { event: EventEntry }) {
             Prossimo <span className="script">incontro.</span>
           </h2>
         </div>
-        <article className="slab grid items-center gap-7 p-[clamp(22px,3.4vw,40px)] md:grid-cols-[auto_1fr] md:gap-12" data-reveal>
+        <article className="ticket slab grid items-center gap-7 p-[clamp(22px,3.4vw,40px)] md:grid-cols-[auto_1fr] md:gap-12" data-reveal>
           <DateTile event={event} />
           <div className="flex min-w-0 flex-col items-start gap-3">
             {event.statusLabel && <span className="pill pill-peach">{event.statusLabel}</span>}
@@ -110,7 +110,7 @@ export function NextEvent({ event }: { event: EventEntry }) {
 /** Dal blog: gli ultimi tre articoli e il rimando all'indice. */
 export function BlogGrid({ articles, total }: { articles: Article[]; total: number }) {
   return (
-    <section className="relative overflow-hidden pb-[clamp(50px,7vw,90px)] pt-[clamp(80px,10vw,120px)]" aria-labelledby="blog-title">
+    <section className="blog relative overflow-hidden pb-[clamp(50px,7vw,90px)] pt-[clamp(80px,10vw,120px)]" aria-labelledby="blog-title">
       <div className="wrap mb-9 flex flex-wrap items-end justify-between gap-5">
         <div className="flex flex-col items-start gap-4">
           <span className="eyebrow">Dal blog</span>
@@ -176,7 +176,7 @@ export const faqLd = {
 /** Domande frequenti: <details> nativi, si aprono anche senza JavaScript. */
 export function Faq() {
   return (
-    <section className="section" aria-labelledby="faq-title">
+    <section className="faqs section" aria-labelledby="faq-title">
       <div className="wrap grid items-start gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="flex flex-col items-start gap-4 lg:sticky lg:top-28">
           <span className="eyebrow">Domande frequenti</span>

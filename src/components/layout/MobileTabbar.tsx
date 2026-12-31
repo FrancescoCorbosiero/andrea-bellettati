@@ -26,8 +26,8 @@ export default function MobileTabbar() {
   });
 
   return (
-    <div className="lg:hidden">
-      {/* Sotto la capsula, una velatura sabbia leggera al posto del bianco di iOS. */}
+    <div className="tabbar-app lg:hidden">
+      {/* Sotto la capsula, una velatura del fondo, leggera, al posto del bianco di iOS. */}
       <Tabbar
         labels
         icons
@@ -51,6 +51,7 @@ export default function MobileTabbar() {
           label="Eventi"
         />
         <TabbarLink
+          className="tabbar-main"
           linkProps={{ href: CONSULENZA_HREF }}
           active={consultOpen || (nothingOpen && on('/consulenza-gratuita'))}
           icon={<PawPrint size={24} strokeWidth={1.9} aria-hidden />}

@@ -44,7 +44,7 @@ export default function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="on-dark relative overflow-hidden bg-deep pb-[calc(env(safe-area-inset-bottom)+104px)] pt-16 text-cream-ink lg:pb-8">
-      <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_1.9fr]">
+      <div className="wrap grid gap-12 max-sm:gap-9 lg:grid-cols-[1.1fr_1.9fr]">
         <div className="flex flex-col items-start gap-5">
           <Link href="/" className="inline-flex items-center gap-3">
             <span className="h-[52px] w-[52px] overflow-hidden rounded-full border border-white/70 shadow-[var(--shadow-night-s)]">
@@ -67,9 +67,9 @@ export default function SiteFooter() {
             </a>
           </div>
         </div>
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="grid gap-8 max-sm:grid-cols-[0.8fr_1.2fr] max-sm:gap-x-4 sm:grid-cols-3">
           {COLS.map((col) => (
-            <div key={col.title} className="flex flex-col gap-2.5">
+            <div key={col.title} className="flex flex-col gap-2.5 max-sm:gap-3.5 max-sm:first:row-span-2">
               <h2 className="mb-1 font-[family-name:var(--font-script)] text-[24px] normal-case tracking-normal text-peach">
                 {col.title}
               </h2>
@@ -78,7 +78,7 @@ export default function SiteFooter() {
                   key={l.href}
                   href={l.href}
                   {...('external' in l && l.external ? { target: '_blank', rel: 'noopener' } : {})}
-                  className="w-fit text-[15px] text-cream-ink/80 transition-colors hover:text-peach"
+                  className="w-fit max-w-full text-[15px] max-sm:text-[14px] text-cream-ink/80 transition-colors hover:text-peach"
                 >
                   {l.label}
                 </a>
@@ -91,7 +91,7 @@ export default function SiteFooter() {
       <p
         aria-hidden
         data-wordmark
-        className="mt-16 select-none text-center font-[family-name:var(--font-poster)] text-[clamp(44px,11vw,176px)] uppercase leading-[0.82] tracking-[0.01em]"
+        className="mt-16 max-sm:mt-10 select-none text-center font-[family-name:var(--font-poster)] text-[clamp(44px,14.6vw,96px)] md:text-[clamp(44px,11vw,176px)] uppercase leading-[0.82] tracking-[0.01em]"
       >
         {WORDMARK.map((word, w) => (
           <span key={word} className={`foot-line ${w === 0 ? 'text-peach' : 'text-cream-ink'}`}>

@@ -1,5 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { BookOpen, CalendarDays, Compass, Image as ImageIcon, MessageCircle, Sparkles, UserRound } from 'lucide-react';
+import bowls from '@/assets/hero.jpg';
+import van from '@/assets/home-approccio.jpg';
 import { ArrowIcon, PawIcon } from '@/components/icons';
 import SectionHead from '@/components/ui/SectionHead';
 import { CONSULENZA_HREF, TEAM_HREF, WA_LINK } from '@/lib/site';
@@ -63,10 +66,14 @@ export default function Doors({ articleCount }: { articleCount: number }) {
             <Link
               key={d.href}
               href={d.href}
-              className={`slab slab-lift group relative isolate flex flex-col items-start gap-5 overflow-hidden p-8 sm:p-11 lg:min-h-[450px] ${
+              className={`door slab slab-lift group relative isolate flex flex-col items-start gap-5 overflow-hidden p-8 sm:p-11 lg:min-h-[450px] ${
                 d.tone === 'care' ? 'slab-deep on-dark' : 'slab-peach'
               }`}
             >
+              {/* Solo telefono: la foto in testa alla card. */}
+              <span className="door-photo md:hidden" aria-hidden>
+                <Image src={d.tone === 'care' ? bowls : van} alt="" fill sizes="90vw" className="object-cover" />
+              </span>
               <span className={`eyebrow no-paw ${d.tone === 'care' ? '' : 'eyebrow-light'}`}>{d.eyebrow}</span>
               <h3 className="max-w-[11em] text-[clamp(32px,3.5vw,50px)] leading-[0.98]">{d.title}</h3>
               <p className="max-w-[34em] text-[17.5px] leading-relaxed opacity-90">{d.text}</p>
@@ -75,7 +82,7 @@ export default function Doors({ articleCount }: { articleCount: number }) {
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-              <span className="mt-auto inline-flex items-center gap-3.5 pt-3 text-[18px] font-[750]">
+              <span className="door-go mt-auto inline-flex items-center gap-3.5 pt-3 text-[18px] font-[750]">
                 {d.go}
                 <b
                   className={`grid h-[54px] w-[54px] place-items-center rounded-full border transition-[transform,background-color,color] duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1 ${
@@ -96,7 +103,7 @@ export default function Doors({ articleCount }: { articleCount: number }) {
           ))}
         </div>
 
-        <nav aria-labelledby="paths-title" className="mt-14 grid items-start gap-6 lg:grid-cols-[0.7fr_2fr] lg:gap-10" data-reveal>
+        <nav aria-labelledby="paths-title" className="paths mt-14 grid items-start gap-6 lg:grid-cols-[0.7fr_2fr] lg:gap-10" data-reveal>
           <div className="flex flex-col gap-2.5 lg:sticky lg:top-28">
             <h3 id="paths-title" className="text-[clamp(26px,2.6vw,34px)]">
               Oppure esplora

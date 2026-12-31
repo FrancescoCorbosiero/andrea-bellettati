@@ -1,0 +1,203 @@
+/* =====================================================================
+   La home su telefono (sotto i 768px)
+   Il markup è quello di sempre: qui cambiano solo proporzioni e pelle.
+   Regole: i titoli riempiono la larghezza (misure in vw), le foto arrivano
+   ai bordi, ogni blocco si legge in uno o due schermi (svh, l'altezza che
+   resta con le barre del browser), i bottoni principali sono larghi quanto
+   il testo. Da 768px in su niente di questo si applica.
+   ===================================================================== */
+@media (max-width: 767.98px) {
+  .home {
+    --gut: 20px;
+    /* Lo spazio della barra in basso, con il bottone che sporge. */
+    --bar: calc(env(safe-area-inset-bottom) + 104px);
+  }
+  .home .wrap { padding-inline: var(--gut); }
+  .home .section { padding-block: 60px; }
+  .home .display-lg { font-size: clamp(42px, 13.4vw, 96px); line-height: 0.94; text-wrap: wrap; }
+  .home .display-md { font-size: clamp(36px, 11.8vw, 84px); line-height: 0.94; text-wrap: wrap; }
+  .home h2 .script { font-size: 0.84em; line-height: 0.95; }
+
+  /* ── Primo schermo: la foto dietro, il testo sopra la barra ── */
+  .home .hero-grid { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 67px); padding-block: 190px var(--bar); }
+  .home .hero-body { width: 100%; gap: 12px; }
+  .home .hero-body h1 { font-size: clamp(48px, 16.8vw, 124px); line-height: 0.9; white-space: nowrap; text-shadow: 0 6px 30px rgb(40 25 16 / 0.5); }
+  .home .hero-lead { margin-top: 4px; font-size: 16px; line-height: 1.42; }
+  /* Con un evento in programma il suo biglietto prende il posto della frase. */
+  .home .has-event .hero-lead { display: none; }
+  .home .hero-event { order: 2; margin-top: 8px; }
+  .home .hero-cta { order: 3; width: 100%; }
+  .home .hero-cta .btn { width: 100%; padding-inline: 14px; }
+  .home .hero-media { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; max-width: none; height: min(112vw, 78%); aspect-ratio: auto; }
+  .home .hero-frame { inset: 0; width: 100%; aspect-ratio: auto; border: 0; border-radius: 0; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; -webkit-mask-image: linear-gradient(#000 42%, transparent 92%); mask-image: linear-gradient(#000 42%, transparent 92%); }
+  .home .hero-photo { inset: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .home .hero-photo img { object-position: 50% 0; }
+  .home .hero-bowl { inset: 18px var(--gut) auto auto; width: 23vw; aspect-ratio: 0.86; border-radius: 20px; }
+
+  /* ── Le due porte: foto in testa, titolo da manifesto ─────── */
+  .home .door { min-height: 440px; gap: 10px; padding: 22px; justify-content: flex-end; }
+  .home .door.slab-peach { min-height: 400px; }
+  .home .door > svg, .home .door .ticks { display: none; }
+  .home .door > .eyebrow { margin-bottom: auto; }
+  .home .door h3 { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; letter-spacing: 0.005em; font-size: clamp(36px, 11.4vw, 80px); line-height: 0.94; }
+  .home .door p { font-size: 15.5px; line-height: 1.4; }
+  .home .door-go { width: 100%; justify-content: space-between; margin-top: 0; padding-top: 4px; font-size: 17px; }
+  .home .door-go b { background: var(--color-peach); color: var(--color-ink); }
+  .home .door.slab-peach .door-go b { background: var(--color-ink); color: var(--color-peach); }
+  .home .door-photo { position: absolute; inset: 0 0 auto; z-index: -1; height: 218px; -webkit-mask-image: linear-gradient(#000 45%, transparent 96%); mask-image: linear-gradient(#000 45%, transparent 96%); }
+  .home .door-photo img { object-position: 50% 62%; }
+  .home .door.slab-peach .door-photo img { object-position: 50% 92%; }
+
+  /* "Oppure esplora": una fila di tessere che scorre col dito. */
+  .home .paths { margin-top: 36px; gap: 14px; }
+  .home .paths p { display: none; }
+  .home .paths ul { display: flex; gap: 10px; margin-inline: calc(var(--gut) * -1); padding: 4px var(--gut) 26px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--gut); scrollbar-width: none; border: 0; border-radius: 0 !important; background: none; box-shadow: none; }
+  .home .paths ul::-webkit-scrollbar { display: none; }
+  .home .paths li { flex: none; width: clamp(122px, 34vw, 170px); scroll-snap-align: start; }
+  .home .paths li a { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; aspect-ratio: 1; padding: 14px; border-radius: 22px; background: var(--color-paper); box-shadow: var(--shadow-glass-m); }
+  .home .paths li a span span, .home .paths li a > svg { display: none; }
+  .home .paths li b { font-size: 16px; line-height: 1.12; }
+
+  /* ── Chi sono: la foto da bordo a bordo ───────────────────── */
+  .home .about { padding-top: 0; }
+  .home .about .wrap { gap: 0; }
+  .home .about-photo { width: auto; margin-inline: calc(var(--gut) * -1); }
+  .home .about-photo > div { height: 62svh; min-height: 360px; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  .home .about-photo > div img { object-position: 50% 30%; }
+  .home .about-photo > figure { right: var(--gut); bottom: 13%; width: 31vw; padding: 6px 6px 30px !important; }
+  .home .about-photo figcaption { bottom: 6px; font-size: 20px; }
+  .home .about-text { position: relative; margin-top: -58px; gap: 16px; }
+  .home .about h2 { font-size: clamp(46px, 14.8vw, 110px); }
+  .home .about-stats { gap: 0; padding: 16px 4px; border: 1px solid rgb(255 255 255 / 0.8); border-radius: 22px; background: rgb(255 255 255 / 0.55); box-shadow: var(--shadow-glass-m); }
+  .home .about-stats li { align-items: center; padding-inline: 6px; text-align: center; }
+  .home .about-stats li + li { border-left: 1px solid var(--hair); }
+  .home .about-stats li span { font-size: 13px; }
+  .home .about-stats li b { font-size: clamp(30px, 10.4vw, 64px); }
+  .home .about-text .btn { width: 100%; }
+
+  /* ── Approccio: la frase riempie lo schermo ───────────────── */
+  .home .statement { padding-block: 64px; }
+  .home .statement h2 { font-size: clamp(34px, 12.2vw, 88px); line-height: 0.96; }
+  .home .statement-grid { margin-top: 20px; gap: 22px; }
+  .home .statement-photo { width: auto; margin-inline: calc(var(--gut) * -1); }
+  .home .statement-photo figure { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .home .statement-photo img { aspect-ratio: 4 / 3; border-radius: 0; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 74%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 74%, transparent); }
+  .home .statement-photo figcaption { bottom: 4px; font-size: 34px; color: var(--color-peach); }
+  .home .statement-cta .btn { flex: 1 1 auto; padding-inline: 16px; }
+
+  /* ── Come funziona: ogni passo nella sua lastra ───────────── */
+  .home .how { padding-block: 48px; }
+  .home .how h2 { font-size: clamp(38px, 12vw, 88px); }
+  .home .how .rail { margin-top: 26px; }
+  .home .how .rail > span { left: 23px; }
+  .home .how ol { gap: 12px; }
+  .home .how .rail-step { grid-template-columns: 50px 1fr; gap: 12px; align-items: center; }
+  .home .how .rail-dot { width: 50px; height: 50px; }
+  .home .how .rail-step > div { position: relative; overflow: hidden; padding: 12px 44px 12px 14px; border: 1px solid rgb(255 255 255 / 0.18); border-radius: 20px; background: linear-gradient(170deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25); }
+  .home .how .rail-step h3 { font-size: 18.5px; }
+  .home .how .rail-step p { font-size: 14.5px; line-height: 1.35; }
+  .home .how-n { position: absolute; right: 9px; bottom: -4px; font-size: 44px; opacity: 0.5; }
+  .home .how .btn { width: 100%; }
+
+  /* ── Storie: la foto è la card, il testo su vetro smerigliato ── */
+  .home .stories { padding-block: 52px; }
+  .home .stories .lead { font-size: 16px; line-height: 1.4; }
+  .home .stories-head { margin-bottom: 18px; }
+  .home .story { position: relative; display: block; width: 88vw; height: clamp(480px, 76svh, 620px); }
+  .home .story-media { position: absolute; inset: 0; border: 0; }
+  .home .story-media > div { padding-bottom: 250px; }
+  /* La chat: messaggi più raccolti, tutti sopra al riquadro del testo. */
+  .home .story-chat { justify-content: flex-start; gap: 8px; padding: 18px 16px 0; }
+  .home .story-chat > p:not(:first-child) { max-width: 100%; padding-block: 8px; font-size: 14.5px; }
+  .home .story-body { position: absolute; z-index: 21; inset: auto 10px 10px; gap: 7px; padding: 15px 16px; border: 1px solid rgb(255 255 255 / 0.8); border-radius: 22px; background: rgb(255 255 255 / 0.82); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+  .home .story-body .pill { display: none; }
+  .home .story-body h3 { font-size: 25px; }
+  .home .story-body > p { font-size: 14.5px; line-height: 1.38; }
+  .home .story-body > p:last-child { font-size: 13px; }
+  .home .story-body dl { gap: 8px; margin: 0; }
+  .home .story-body dl div { padding: 7px 10px; border-radius: 12px; }
+  .home .story-body dt { font-size: 12px; }
+  .home .story-body dd { margin: 0; font-size: 14.5px; }
+
+  /* ── Instagram: mosaico, una grande e due piccole ─────────── */
+  .home .ig-row { display: grid; grid-auto-flow: column; grid-template-rows: 1fr 1fr; gap: 10px; height: 74vw; padding: 2px var(--gut) 22px; scroll-padding-inline: var(--gut); }
+  .home .ig-row > a { width: 32vw; aspect-ratio: auto; border-radius: 20px; }
+  .home .ig-row > a:nth-child(3n + 1) { grid-row: span 2; width: 58vw; }
+
+  /* ── Prossimo incontro: il biglietto con lo strappo ───────── */
+  .home .ticket { --cut: radial-gradient(circle 12px at 0 var(--at), #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 12px at 100% var(--at), #0000 98%, #000) 100% 0 / 51% 100% no-repeat; gap: 0; padding: 0; border: 0; background: none; box-shadow: none; filter: drop-shadow(0 22px 26px rgb(31 40 24 / 0.3)); }
+  .home .ticket > div { --at: 0%; -webkit-mask: var(--cut); mask: var(--cut); }
+  .home .ticket > div:first-child { --at: 100%; width: 100%; height: 148px; aspect-ratio: auto; border: 0; border-radius: 26px 26px 0 0; box-shadow: none; background: radial-gradient(70% 120% at 90% 0, rgb(244 169 138 / 0.45), transparent 70%), var(--color-bark); }
+  .home .ticket > div:first-child > .font-\[family-name\:var\(--font-script\)\] { font-size: 62px; }
+  .home .ticket > div:last-child { position: relative; padding: 24px 22px 22px; border-radius: 0 0 26px 26px; background: var(--color-paper); }
+  .home .ticket > div:last-child::before { content: ''; position: absolute; top: -1px; left: 20px; right: 20px; border-top: 2px dashed rgb(21 25 15 / 0.25); }
+  .home .ticket h3 { font-size: 30px; }
+  .home .ticket .btn { flex: 1 1 100%; }
+
+  /* ── Blog: le copertine colorate, come da desktop ─────────── */
+  .home .blog { padding-block: 48px; }
+  .home .blog .wrap { margin-bottom: 20px; }
+  .home .blog .art { flex-direction: column; min-height: 390px; border-radius: 26px !important; }
+  .home .blog .art > :is(div, img):first-child { width: 100%; height: 210px; border: 0; }
+  .home .blog .art > div:first-child { padding: 18px; }
+  .home .blog .art > div:first-child > span { display: block; font-size: clamp(32px, 11vw, 60px); }
+  .home .blog .art > div:first-child > svg:nth-of-type(1) { display: block; top: -24px; right: -26px; width: 190px; height: auto; }
+  .home .blog .art > div:first-child > svg:nth-of-type(2) { display: none; }
+  .home .blog .art > div:last-child { gap: 8px; padding: 18px; }
+  .home .blog .art h3 { font-size: 23px; line-height: 1.08; }
+  .home .blog .art p { font-size: 15px; }
+
+  /* ── Domande: una lastra per ognuna ───────────────────────── */
+  .home .faqs { padding-block: 48px; }
+  .home .faqs .wrap { gap: 22px; }
+  .home .faqs .btn { width: 100%; }
+  .home .faqs .wrap > div:last-child { display: grid; gap: 10px; border: 0; }
+  .home .faq { padding-inline: 16px 12px; border: 1px solid rgb(255 255 255 / 0.85); border-radius: 20px; background: var(--color-paper); box-shadow: var(--shadow-glass-s); }
+  .home .faq summary { padding-block: 12px; font-size: 17.5px; }
+  .home .faq p { padding-bottom: 16px; font-size: 16px; }
+  .home .faq i { width: 38px; height: 38px; background-color: var(--color-peach-soft); }
+
+  /* ── Chiusura: Andrea al fiume, poi l'invito ──────────────── */
+  .home .cta { padding-block: 0 40px; }
+  .home .cta > svg { display: none; }
+  .home .cta-photo { position: relative; height: 40svh; min-height: 250px; -webkit-mask-image: linear-gradient(#000 58%, transparent); mask-image: linear-gradient(#000 58%, transparent); }
+  .home .cta .wrap { margin-top: -74px; }
+  .home .cta .wrap > div { gap: 16px; }
+  .home .cta h2 { font-size: clamp(44px, 15.4vw, 110px); }
+  .home .cta p { font-size: 16.5px; line-height: 1.42; }
+  .home .cta-go { width: 100%; }
+  .home .cta-go .btn { flex: 1 1 100%; }
+}
+
+/* Telefoni piccoli: il bottone resta sopra la barra, le parole nei riquadri. */
+@media (max-width: 767.98px) and (max-height: 600px) {
+  .home .hero-grid { padding-top: 110px; }
+}
+@media (max-width: 350px) {
+  .home .hero-lead { font-size: 15px; }
+  .home .story-body dl div { padding-inline: 8px; }
+  .home .story-body dd { font-size: 13px; }
+  .home .story { height: 570px; }
+}
+
+/* La foto a tutto schermo entra in dissolvenza: lo zoom scoprirebbe i bordi. */
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .home .hero-frame { animation: pattern-in 0.9s ease-out both; }
+}
+
+/* ── La barra in basso (tutto il sito): la consulenza sporge ─── */
+.tabbar-app .tabbar-main { position: relative; overflow: visible; }
+.tabbar-app .tabbar-main svg { position: relative; z-index: 1; translate: 0 -12px; color: var(--color-ink); }
+.tabbar-app .tabbar-main::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  translate: -50% 0;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  border-radius: 999px;
+  background: linear-gradient(175deg, rgb(255 255 255 / 0.45), transparent 60%), var(--color-peach);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85), 0 12px 24px -8px rgb(208 103 63 / 0.75);
+}
