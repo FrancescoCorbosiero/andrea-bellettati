@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import NewsletterForm from '@/components/blog/NewsletterForm';
 import BlogIndex from '@/components/blog/BlogIndex';
 import { ArrowIcon, InstagramIcon, WhatsAppIcon } from '@/components/icons';
 import HeroPattern from '@/components/ui/HeroPattern';
@@ -98,6 +99,7 @@ export default function ArticoliPage() {
           </div>
         </div>
       </section>
+      <NewsletterForm />
       <JsonLd
         data={[
           listLd,

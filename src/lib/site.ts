@@ -77,6 +77,13 @@ export const LEGAL: { titolare: string; email: string; partitaIva: string; indir
 
 export const PRIVACY_HREF = '/privacy';
 
+/**
+ * Il gestionale è collegato (NEXT_PUBLIC_NEWSLETTER=true, entra al build):
+ * compaiono il modulo newsletter e la casella nei questionari, e
+ * l'informativa ne parla. Da spento il sito resta com'era.
+ */
+export const NEWSLETTER_ON = process.env.NEXT_PUBLIC_NEWSLETTER === 'true';
+
 /** Voci principali di navigazione (header desktop, menu, footer). */
 export const NAV = [
   { href: '/approccio', label: 'Approccio' },

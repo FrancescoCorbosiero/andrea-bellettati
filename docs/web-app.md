@@ -1,5 +1,8 @@
 # La web app (fasi 2 e 3)
 
+> Il pannello di Andrea (fase 3) è nato a parte, nel repository `ab-dashboard`:
+> contatti, richieste e newsletter. Qui resta l'idea dell'area clienti.
+
 Idee messe in forma, non ancora costruite. Il sito di oggi (fase 1) è già
 pensato per diventare questa app senza cambiare stack né repository.
 

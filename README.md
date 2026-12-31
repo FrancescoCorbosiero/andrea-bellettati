@@ -141,6 +141,10 @@ pagine e in fondo agli articoli.
   l'app di posta (testo già scritto) e il telefono. `GET /api/richiesta` dice se
   l'invio è configurato.
 
+Se il gestionale è collegato (`GESTIONALE_URL`, `GESTIONALE_TOKEN`), dopo l'email
+il server gli manda una copia (`src/lib/gestionale.ts`): se non risponde, il sito
+funziona lo stesso. `NEXT_PUBLIC_NEWSLETTER=true` mostra le iscrizioni alla newsletter.
+
 Variabili in [`.env.example`](.env.example): `AWS_REGION`, `AWS_ACCESS_KEY_ID`,
 `AWS_SECRET_ACCESS_KEY`, `SES_FROM` (mittente verificato), `SES_TO_CONSULENZE`,
 `SES_TO_PARTNER`, `SES_CONFIGURATION_SET`, `SES_DRY_RUN`.

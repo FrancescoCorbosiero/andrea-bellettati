@@ -78,6 +78,7 @@ export type ConsultDraft = {
   email: string;
   callTime: CallTime | '';
   whatsappOk: boolean;
+  newsletter: boolean;
 };
 
 export const EMPTY_CONSULT: ConsultDraft = {
@@ -93,6 +94,7 @@ export const EMPTY_CONSULT: ConsultDraft = {
   email: '',
   callTime: '',
   whatsappOk: true,
+  newsletter: false,
 };
 
 export type TeamDraft = {
@@ -105,6 +107,7 @@ export type TeamDraft = {
   why: string;
   time: string;
   social: string;
+  newsletter: boolean;
 };
 
 export const EMPTY_TEAM: TeamDraft = {
@@ -117,6 +120,7 @@ export const EMPTY_TEAM: TeamDraft = {
   why: '',
   time: '',
   social: '',
+  newsletter: false,
 };
 
 /* ── Controlli ────────────────────────────────────────────────────── */
@@ -152,6 +156,8 @@ export const consultSchema = z.object({
     .refine((v) => v === '' || isEmail(v)),
   callTime: z.enum(['mattina', 'pomeriggio', 'sera', '']).default(''),
   whatsappOk: z.boolean().default(true),
+  /** Vuole anche la newsletter: la riceve solo dopo aver confermato dall'email. */
+  newsletter: z.boolean().default(false),
   source: text(300).default(''),
 });
 
@@ -167,7 +173,16 @@ export const teamSchema = z.object({
   why: text(3000).min(5),
   time: text(60).min(1),
   social: text(200).default(''),
+  /** Vuole anche la newsletter: la riceve solo dopo aver confermato dall'email. */
+  newsletter: z.boolean().default(false),
   source: text(300).default(''),
+});
+
+/** Il modulo newsletter del blog, con le due trappole per i bot. */
+export const newsletterSchema = z.object({
+  email: text(120).refine(isEmail),
+  company: z.string().max(200).default(''),
+  elapsedMs: z.number(),
 });
 
 export const requestSchema = z.discriminatedUnion('kind', [consultSchema, teamSchema]);

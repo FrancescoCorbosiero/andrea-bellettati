@@ -1,5 +1,5 @@
 import { pageMetadata } from '@/lib/seo';
-import { EMAIL_CONSULENZE, EMAIL_PARTNER, LEGAL } from '@/lib/site';
+import { EMAIL_CONSULENZE, EMAIL_PARTNER, LEGAL, NEWSLETTER_ON } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'Privacy e cookie',
@@ -75,6 +75,19 @@ export default function PrivacyPage() {
             mi trovano le persone (art. 6, par. 1, lett. f del GDPR).
           </p>
 
+          {NEWSLETTER_ON && (
+            <>
+              <h3>La newsletter</h3>
+              <p>
+                Se la chiedi, dal blog o dai questionari, uso la tua email e il tuo nome per mandarti articoli, eventi e
+                consigli. Ti iscrivo solo dopo che hai confermato dal link ricevuto per email: la base giuridica è il tuo
+                consenso (art. 6, par. 1, lett. a del GDPR). Lo ritiri quando vuoi, dal link in fondo a ogni email. Non misuro
+                chi apre le email né chi clicca. Se l&apos;indirizzo non esiste o segnali l&apos;email come spam, smetto di
+                scriverti.
+              </p>
+            </>
+          )}
+
           <h3>Se mi scrivi direttamente</h3>
           <p>
             Se mi scrivi su WhatsApp, per email o mi telefoni, uso i dati che mi dai solo per risponderti (art. 6, par. 1, lett. b
@@ -98,13 +111,13 @@ export default function PrivacyPage() {
 
           <h2>Chi altro vede i dati</h2>
           <p>
-            Le richieste le leggo io. Per far funzionare il sito mi appoggio ad alcuni fornitori, che trattano i dati solo per
+            Le richieste le leggo io{NEWSLETTER_ON ? ' e le tengo nel mio gestionale, sullo stesso server del sito, a cui accede anche chi me lo gestisce' : ''}. Per far funzionare il sito mi appoggio ad alcuni fornitori, che trattano i dati solo per
             mio conto e secondo le mie istruzioni (responsabili del trattamento):
           </p>
           <ul>
             <li>il fornitore del server che ospita il sito;</li>
             <li>Cloudflare, Inc., che distribuisce le pagine del sito e lo protegge da attacchi e bot;</li>
-            <li>Amazon Web Services EMEA SARL (Amazon SES), che invia le email dei questionari da un centro dati nell&apos;Unione europea;</li>
+            <li>Amazon Web Services EMEA SARL (Amazon SES), che invia le email dei questionari{NEWSLETTER_ON ? ' e la newsletter' : ''} da un centro dati nell&apos;Unione europea;</li>
             <li>il fornitore delle caselle email in cui arrivano le richieste.</li>
           </ul>
           <p>
@@ -130,6 +143,12 @@ export default function PrivacyPage() {
               <strong>Se nasce un rapporto di lavoro</strong>: per tutta la sua durata. I documenti fiscali, come le fatture, per
               10 anni, come chiede la legge (art. 6, par. 1, lett. c del GDPR).
             </li>
+            {NEWSLETTER_ON && (
+              <li>
+                <strong>Newsletter</strong>: finché non ti togli. Poi conservo solo la tua scelta, per non scriverti di nuovo. Le
+                iscrizioni mai confermate si cancellano dopo circa 30 giorni.
+              </li>
+            )}
             <li>
               <strong>Conteggio degli invii</strong>: circa 10 minuti, nella memoria del server.
             </li>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleCard from '@/components/blog/ArticleCard';
 import ArticleToc from '@/components/blog/ArticleToc';
+import NewsletterForm from '@/components/blog/NewsletterForm';
 import ArticleBody from '@/components/blog/blocks/ArticleBody';
 import HeroPattern from '@/components/ui/HeroPattern';
 import EventPromo from '@/components/events/EventPromo';
@@ -109,6 +110,8 @@ export default async function ArticoloPage(props: PageProps<'/articoli/[slug]'>)
           </div>
         )}
       </article>
+
+      <NewsletterForm />
 
       {related.length > 0 && (
         <section className="section-tight border-t border-ink/10 bg-sand" aria-labelledby="related-title">
