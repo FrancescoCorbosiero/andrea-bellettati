@@ -1,6 +1,7 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { requestSchema } from '@/lib/forms';
 import { consultConfirmation, consultToAndrea, teamConfirmation, teamToAndrea } from '@/lib/emails';
+import { copyToGestionale } from '@/lib/gestionale';
 import { isMailConfigured, recipientsFor, sendMail } from '@/lib/mail';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
 
@@ -70,6 +71,9 @@ export async function POST(req: Request) {
     refused(`invio fallito: ${result.reason}`);
     return NextResponse.json({ ok: false, error: result.reason }, { status: result.reason === 'unconfigured' ? 503 : 502 });
   }
+
+  // L'email è partita: la copia al gestionale va da sola, dopo la risposta, e se manca non cambia nulla.
+  after(() => copyToGestionale(p));
 
   // Conferma a chi ha scritto (se c'è un'email): best effort, non fa fallire la richiesta.
   if (p.email) {

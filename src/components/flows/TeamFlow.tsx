@@ -12,6 +12,7 @@ import {
   FieldIcon,
   FieldLabel,
   GroupTitle,
+  NewsletterChoice,
   PrivacyNote,
   SegmentedChoice,
   Signature,
@@ -69,6 +70,7 @@ export default function TeamFlow() {
       inSector: d.inSector === 'No' ? 'No' : 'Sì',
       ambito: d.ambito,
       why: d.why.trim(),
+      newsletter: d.newsletter && isEmail(d.email),
       time: d.time,
       social: d.social.trim(),
     }),
@@ -152,6 +154,7 @@ export default function TeamFlow() {
           }
         />
       </List>
+      {isEmail(d.email) && <NewsletterChoice checked={d.newsletter} onChange={(v) => set('newsletter', v)} />}
     </div>
   );
 
@@ -257,7 +260,9 @@ export default function TeamFlow() {
         </div>
       )}
       <p className="px-1 text-[12.5px] leading-relaxed text-ink-mute">
-        Nessuna newsletter, nessuno spam: uso questi dati solo per ricontattarti.
+        {d.newsletter && isEmail(d.email)
+          ? 'Uso questi dati per ricontattarti. Per la newsletter ti mando un’email: confermi da lì.'
+          : 'Nessuna newsletter, nessuno spam: uso questi dati solo per ricontattarti.'}
       </p>
     </div>
   );

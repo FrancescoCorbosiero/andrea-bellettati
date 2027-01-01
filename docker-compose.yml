@@ -15,6 +15,7 @@ services:
         NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN}
         NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION:-}
         NEXT_PUBLIC_PARTITA_IVA: ${NEXT_PUBLIC_PARTITA_IVA:-}
+        NEXT_PUBLIC_NEWSLETTER: ${NEXT_PUBLIC_NEWSLETTER:-}
     image: andrea-bellettati:latest
     container_name: andrea-bellettati
     restart: unless-stopped

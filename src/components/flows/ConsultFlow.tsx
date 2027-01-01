@@ -42,6 +42,7 @@ import {
   FieldLabel,
   GroupTitle,
   PetTag,
+  NewsletterChoice,
   PrivacyNote,
   SegmentedChoice,
   Signature,
@@ -129,6 +130,7 @@ export default function ConsultFlow({
       email: d.email.trim(),
       callTime: d.callTime,
       whatsappOk: d.whatsappOk,
+      newsletter: d.newsletter && isEmail(d.email),
     }),
   });
   const { draft: d, step, sent } = f;
@@ -389,6 +391,7 @@ export default function ConsultFlow({
           }
         />
       </List>
+      {isEmail(d.email) && <NewsletterChoice checked={d.newsletter} onChange={(v) => f.set('newsletter', v)} />}
     </div>
   );
 
@@ -459,7 +462,9 @@ export default function ConsultFlow({
         </div>
       )}
       <p className="px-1 text-[12.5px] leading-relaxed text-ink-mute">
-        Uso questi dati solo per ricontattarti sulla consulenza: niente newsletter, niente spam.
+        {d.newsletter && isEmail(d.email)
+          ? 'Uso questi dati per ricontattarti sulla consulenza. Per la newsletter ti mando un’email: confermi da lì.'
+          : 'Uso questi dati solo per ricontattarti sulla consulenza: niente newsletter, niente spam.'}
       </p>
     </div>
   );

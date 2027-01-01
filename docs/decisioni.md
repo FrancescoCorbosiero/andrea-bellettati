@@ -350,3 +350,11 @@ sono pieni, con un cerchietto che diventa una spunta; i facoltativi sono solo un
 contorno e si riempiono se li usi; "Continua" si accende appena c'è il
 necessario, anche con i facoltativi vuoti. Resta premibile anche prima, perché
 così mostra cosa manca.
+
+## Gestionale: un'applicazione a parte, collegata con una copia
+
+Il pannello di Andrea vive in `ab-dashboard`, su un sottodominio. L'email resta la
+strada principale: la copia parte dopo la risposta alla persona, con tre
+tentativi e un codice unico contro i doppioni. L'iscrizione alla newsletter vale
+solo dopo la conferma dall'email. Tutto è spento finché `NEXT_PUBLIC_NEWSLETTER`
+non è `true`, così testi e informativa cambiano insieme alla funzione.

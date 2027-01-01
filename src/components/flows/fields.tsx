@@ -2,12 +2,12 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Chip, Segmented, SegmentedButton } from 'konsta/react';
+import { Chip, List, ListItem, Segmented, SegmentedButton, Toggle } from 'konsta/react';
 import { Check, type LucideIcon } from 'lucide-react';
 import ritratto from '@/assets/ritratto.jpg';
 import { PawIcon } from '@/components/icons';
 import { swing } from '@/lib/motion/fx';
-import { PRIVACY_HREF } from '@/lib/site';
+import { NEWSLETTER_ON, PRIVACY_HREF } from '@/lib/site';
 
 /* Pezzi condivisi dai due questionari: campi in stile Konsta (iOS), scelte
    a tocco e la medaglietta col nome dell'animale. */
@@ -358,6 +358,20 @@ export function StepBar({ count, step, done }: { count: number; step: number; do
 }
 
 /** Accanto all'invio: a chi arrivano i dati e il link all'informativa (si apre a parte, la bozza resta). */
+/** La newsletter è una scelta in più: spenta di partenza, e poi si conferma dall'email. */
+export function NewsletterChoice({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+  if (!NEWSLETTER_ON) return null;
+  return (
+    <List strong inset className={listClass}>
+      <ListItem
+        label
+        title={<span className="block text-[15.5px] leading-snug">Mandami anche la newsletter</span>}
+        after={<Toggle checked={checked} onChange={() => onChange(!checked)} aria-label="Mandami anche la newsletter" />}
+      />
+    </List>
+  );
+}
+
 export function PrivacyNote() {
   return (
     <p className="px-2 text-center text-[12.5px] leading-snug text-ink-mute">

@@ -222,6 +222,12 @@ ${rows(list)}`,
 
 const CALL_WHEN: Record<string, string> = { mattina: 'di mattina', pomeriggio: 'nel pomeriggio', sera: 'di sera' };
 
+/** Chi ha spuntato anche la newsletter riceve una seconda email, con il link di conferma. */
+const SERVICE = (newsletter: boolean) =>
+  newsletter
+    ? 'È un messaggio di servizio. Per la newsletter ti arriva un’altra email: sei iscritto solo se confermi da lì.'
+    : 'È un messaggio di servizio, non una newsletter: non ti scriverò per altro.';
+
 /** Conferma a chi ha chiesto la consulenza (se ha lasciato l'email). */
 export function consultConfirmation(p: ConsultPayload) {
   const name = firstName(p.name);
@@ -235,7 +241,7 @@ export function consultConfirmation(p: ConsultPayload) {
     ['Il piano, scritto e firmato', `Su misura per ${p.petName}. Poi decidi tu se proseguire.`],
   ];
   const reason =
-    'Ricevi questa email perché hai chiesto la consulenza gratuita su andreabellettati.it. È un messaggio di servizio, non una newsletter: non ti scriverò per altro.';
+    'Ricevi questa email perché hai chiesto la consulenza gratuita su andreabellettati.it. ' + SERVICE(p.newsletter);
   const wa = waLink(`Ciao Andrea, ti scrivo per la richiesta di consulenza di ${p.petName}.`);
   const text = [
     `Ciao ${name},`,
@@ -277,7 +283,7 @@ export function teamConfirmation(p: TeamPayload) {
   const subject = `Ho ricevuto il tuo messaggio, ${name}`;
   const how = absoluteUrl('/lavora-con-noi');
   const reason =
-    'Ricevi questa email perché mi hai scritto da andreabellettati.it per entrare nel Team. È un messaggio di servizio, non una newsletter: non ti scriverò per altro.';
+    'Ricevi questa email perché mi hai scritto da andreabellettati.it per entrare nel Team. ' + SERVICE(p.newsletter);
   const wa = waLink('Ciao Andrea, ti ho appena scritto dal sito per entrare nel Team.');
   const text = [
     `Ciao ${name},`,
