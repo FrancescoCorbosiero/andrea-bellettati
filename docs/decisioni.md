@@ -356,5 +356,9 @@ così mostra cosa manca.
 Il pannello di Andrea vive in `ab-dashboard`, su un sottodominio. L'email resta la
 strada principale: la copia parte dopo la risposta alla persona, con tre
 tentativi e un codice unico contro i doppioni. L'iscrizione alla newsletter vale
-solo dopo la conferma dall'email. Tutto è spento finché `NEXT_PUBLIC_NEWSLETTER`
-non è `true`, così testi e informativa cambiano insieme alla funzione.
+solo dopo la conferma dall'email. Se i tre tentativi falliscono la richiesta resta
+nell'email e si importa da lì: nessun recupero automatico più tardi, per ora.
+
+La copia parte solo con `GESTIONALE_URL` e `GESTIONALE_TOKEN`; iscrizioni, testi e
+informativa cambiano con `NEXT_PUBLIC_NEWSLETTER=true`. Le tre righe si accendono
+insieme, perché l'informativa deve parlare del gestionale quando riceve i dati.
